@@ -262,6 +262,30 @@ td small.sub2{display:block;color:var(--muted);font-size:.72rem;line-height:1.25
 .sidenav ol{list-style:none;margin:0;padding:0}
 .sidenav a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;line-height:1.25}
 .sidenav a::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--line)}
+.sidenav ol{counter-reset:sn}
+.sidenav li:not(.sntop)>a::before{counter-increment:sn;content:counter(sn);width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.sidenav li>a.on::before{color:var(--accent-ink)}
+/* Print one section: a "Print section" button on each card copies that card into #printhost and prints only it. */
+#printhost{display:none}
+.prbar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.prbtn{flex:none;margin-left:auto;font-size:.75rem;padding:3px 10px;white-space:nowrap}
+@media print{
+  body.printsec{background:#fff!important;padding:0!important}
+  body.printsec>*:not(#printhost){display:none!important}
+  body.printsec #printhost{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printhost .prbtn,#printhost .prbar{display:none!important}
+  #printhost>.panel,#printhost>main,#printhost>aside{border:0;box-shadow:none;padding:0;margin:0;position:static;max-height:none;overflow:visible}
+  #printhost .taxsec>summary{padding:0 0 8px;cursor:default}
+  #printhost .taxsec>summary::before{display:none}
+  #printhost .prhead{border-bottom:2px solid #1f3f73;margin:0 0 14px;padding-bottom:8px}
+  #printhost .prhead .prk{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6879}
+  #printhost .prhead h1{margin:2px 0 4px}
+  #printhost .prhead p{margin:0;color:#5a6879;font-size:.85rem}
+  #printhost .taxbody,#printhost .cards:has(.scroll){grid-template-columns:minmax(0,1fr)!important}
+  #printhost .scroll{overflow:visible!important;max-height:none!important}
+  #printhost thead,#printhost th,#printhost td{position:static!important}
+  #printhost table,#printhost svg,#printhost .stat{break-inside:avoid}
+}
 .sidenav a:hover{background:var(--bg)}
 .sidenav a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .sidenav a.on{background:var(--bg);color:var(--accent);font-weight:700}
@@ -856,6 +880,7 @@ tr.cur td{background:var(--now);font-weight:600}
     <div class="sec-body"><div class="howto">
         <h3>How each section works</h3>
         <p>The calculator builds your picture in layers: first your pay, then the tax on it, then how your savings grow and are taxed in retirement. Each section feeds the next.</p>
+        <p><b>Section numbers and printing:</b> the side menu numbers each section 1, 2, 3 and so on. Every section has a <b>Print section</b> button (on its title bar, or at the top for the Inputs panel and the pay results). It prints only that section, under a header with its number, its name and the date and time it was generated. To save it as a PDF, choose “Save as PDF” as the printer; the suggested file name starts with the date. A printed section shows the values you have entered, and the Inputs section prints with all of its groups open. Printing always uses the light colors, even when the page is dark.</p>
         <p><b>Where the inputs are:</b> everything about you and your money is in the <b>Inputs</b> panel at the top: pay and pilot details at the top, then three groups you can open: <b>Taxes</b> (filing status, deductions, HSA, Roth 401k choices, capital gains and state), <b>Retirement accounts</b> (balances and the tracker loader, growth assumptions, saving, Social Security, retirement income and spouse) and <b>Home, mortgage and other assets</b>. Inputs that set up a what-if for one card stay on that card: the tax year shown, the disability date and plans, desired spending, Roth conversions, the Monte Carlo settings and the inflation calculator.</p>
         <p><b>Getting around:</b> the <b>Sections</b> menu on the right (a button at the bottom right on smaller screens) jumps to any section, opens it if it is closed, and highlights where you are. “Hide” tucks it away; the calculator remembers that choice. <b>Auto / Light / Dark</b> at the top sets the color theme (Auto follows your device). Closed sections update their one-line summary as you type and build the rest when you open them, and the Monte Carlo simulations run in the background, so the page stays quick.</p>
         <h4>Key takeaways</h4>
@@ -4169,6 +4194,86 @@ function renderLol(rows, inp, as, finalYear, retTxt) {
   let th = 'auto'; try { th = localStorage.getItem('swacalc_theme') || 'auto'; } catch (e) {}
   apply(th);
   btns.forEach(b => b.addEventListener('click', () => { apply(b.dataset.th); try { localStorage.setItem('swacalc_theme', b.dataset.th); } catch (e) {} }));
+})();
+/* ---------- print one section ----------
+   Each section listed in the side menu gets a "Print section" button. It opens the section (running anything
+   that waits until a section is opened), copies it with the current input values into #printhost under a header
+   with the section number, name and the date and time it was generated, switches to the light theme and prints.
+   The print CSS hides everything else. The page title becomes the suggested PDF file name. All of it is undone
+   after printing. */
+(() => {
+  const navLinks = () => [...document.querySelectorAll('#sidenav li:not(.sntop) > a')];
+  const secInfo = el => {
+    const ls = navLinks(), i = ls.findIndex(a => a.getAttribute('href') === '#' + el.id);
+    const s = el.querySelector(':scope > summary .t');
+    return { n: i + 1, name: i >= 0 ? ls[i].textContent.trim() : (s ? s.textContent.trim() : 'Section') };
+  };
+  const genText = d => d.toLocaleString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const dayText = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let undo = null;
+  const cleanup = () => { if (undo) { const u = undo; undo = null; u(); } };
+  const copyValues = (src, dst) => {
+    const a = src.querySelectorAll('input,select,textarea'), b = dst.querySelectorAll('input,select,textarea');
+    a.forEach((el, i) => {
+      const c = b[i]; if (!c) return;
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) c.setAttribute('checked', ''); else c.removeAttribute('checked'); }
+      else if (el.tagName === 'SELECT') [...c.options].forEach((o, j) => { if (el.options[j] && el.options[j].selected) o.setAttribute('selected', ''); else o.removeAttribute('selected'); });
+      else if (el.tagName === 'TEXTAREA') c.textContent = el.value;
+      else if (el.type !== 'file' && el.type !== 'password') c.setAttribute('value', el.value);
+    });
+  };
+  async function printSection(el, btn) {
+    cleanup();
+    if (btn) btn.disabled = true;
+    try {
+      if (el.tagName === 'DETAILS' && !el.open) el.open = true;
+      try { if (typeof flushLazy === 'function') flushLazy(el.id); } catch (e) {}
+      try { if (el.id === 'mcsec' && typeof renderMC === 'function' && (!MC_RES || MC_PENDING)) renderMC({ sync: true }); } catch (e) {}
+      await wait(300);                                              // let the opened section finish drawing
+      const d = new Date(), { n, name } = secInfo(el), root = document.documentElement;
+      const oldTitle = document.title, oldTheme = root.getAttribute('data-theme');
+      const host = document.createElement('div'); host.id = 'printhost';
+      const head = document.createElement('header'); head.className = 'prhead';
+      head.innerHTML = `<div class="prk">Section ${n}</div><h1>${esc(name)}</h1><p>${esc(oldTitle)} · Generated ${esc(genText(d))}</p>`;
+      const c = el.cloneNode(true);
+      copyValues(el, c);
+      c.querySelectorAll('.prbtn,.prbar').forEach(x => x.remove());
+      if (c.tagName === 'DETAILS') c.open = true;
+      if (el.id === 'inputsPanel') c.querySelectorAll('details').forEach(x => { x.open = true; });
+      host.append(head, c);
+      document.body.appendChild(host);
+      root.setAttribute('data-theme', 'light');
+      document.title = `${dayText(d)}_Section-${n}_${name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+      document.body.classList.add('printsec');
+      undo = () => {
+        document.body.classList.remove('printsec'); host.remove(); document.title = oldTitle;
+        if (oldTheme == null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', oldTheme);
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      // Some browsers never send afterprint (or block printing); put the page back on the next click or key press.
+      setTimeout(() => { document.addEventListener('pointerdown', cleanup, { once: true, capture: true }); document.addEventListener('keydown', cleanup, { once: true, capture: true }); }, 0);
+      window.print();
+    } catch (e) {
+      cleanup();
+      if (typeof toast === 'function') toast('This section couldn’t be printed here. Try “Create summary” and print that instead.');
+    } finally { if (btn) btn.disabled = false; }
+  }
+  window.printSection = printSection;
+  navLinks().forEach(a => {
+    const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+    const { n, name } = secInfo(el);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'prbtn'; b.textContent = 'Print section';
+    b.title = 'Make a PDF of this section with today’s date and time: choose “Save as PDF” in the print window, or pick a printer.';
+    b.setAttribute('aria-label', `Print section ${n}, ${name}`);
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); printSection(el, b); });
+    const s = el.tagName === 'DETAILS' ? el.querySelector(':scope > summary') : null;
+    if (s) { s.appendChild(b); return; }
+    const bar = document.createElement('div'); bar.className = 'prbar'; bar.appendChild(b);
+    if (el.tagName === 'MAIN') el.parentNode.insertBefore(bar, el);        // the results area is redrawn often
+    else el.insertBefore(bar, el.firstChild);
+  });
 })();
 /* ---------- side navigation ---------- */
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.tospend'); if (!a) return; e.preventDefault(); const t = $('spendsec'); t.open = true; t.scrollIntoView({block: 'start'}); });
