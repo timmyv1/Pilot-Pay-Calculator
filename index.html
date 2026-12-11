@@ -31,6 +31,24 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14p
 .wrap{max-width:1760px;margin:0 auto;min-width:0}
 h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
 .lede{margin:0 0 18px;color:var(--muted);max-width:80ch}
+.verline{margin:-2px 0 8px;font-size:.8rem;color:var(--muted)}
+.verline b{color:var(--ink);font-weight:650}
+.verline a{color:var(--accent)}
+#whatsnew{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-start}
+#whatsnew[hidden]{display:none}
+#whatsnew .wn{flex:1 1 420px;min-width:0}
+#whatsnew ul{margin:4px 0 0;padding-left:18px}
+#whatsnew button{padding:3px 10px;font-size:.82rem}
+.vlist{display:grid;gap:12px}
+.vitem{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.vitem.cur{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.vitem .vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.vitem .vn{font-weight:750;font-size:1rem}
+.vitem .vd{color:var(--muted);font-size:.82rem}
+.vitem .vtag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:1px 8px}
+.vitem .vt{font-weight:650;margin:2px 0 0}
+.vitem ul{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+.vitem li{margin:2px 0}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 .inputs{position:static}
@@ -150,6 +168,34 @@ tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
 @media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.hero .big{font-size:2.1rem}}
 /* Federal income tax section */
 .taxsec{margin-top:16px;padding:0}
+#spsec .spform{columns:3 300px;column-gap:16px}
+#spsec .spform>fieldset{break-inside:avoid;display:block}
+#spsec{margin-top:0}
+.secno{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.76rem;font-weight:750;line-height:1;margin-right:8px;flex:none;font-variant-numeric:tabular-nums;vertical-align:2px}
+.inputs h2 .secno,.outhead h2 .secno{vertical-align:1px}
+.outhead{display:flex;align-items:center;gap:10px;margin:4px 0 -6px}
+.outhead h2{margin:0;font-size:1.05rem}
+.outhead .prbar{margin:0 0 0 auto}
+.secnav a .jn{font-size:.72rem;font-weight:750;color:var(--muted);margin-right:4px}
+.taxbody.budbody{grid-template-columns:minmax(340px,430px) minmax(0,1fr)}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 112px 62px;gap:4px 10px;align-items:center;margin:0 0 8px}
+.brow label{font-size:.88rem;line-height:1.25}
+.brow label small{display:block;color:var(--muted);font-size:.72rem}
+.brow.auto{grid-template-columns:minmax(0,1fr) 112px 62px}
+@media (max-width:640px){.brow{grid-template-columns:minmax(0,1fr) 100px 52px}.brow.auto{grid-template-columns:minmax(0,1fr) 100px}}
+.brow input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums}
+.brow input[readonly]{background:var(--bg);color:var(--muted);border-style:dashed}
+.brow input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.brow .bret{display:flex;justify-content:center;cursor:pointer}
+.brow.bhd{margin:0 0 4px}.brow.bhd span{font-size:.7rem;font-weight:700;line-height:1.15;color:var(--muted);text-align:center}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bbars{display:grid;gap:6px;margin:6px 0 0}
+.bbar{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:.85rem}
+.bbar .tr{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bbar .fl{height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.bbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:980px){.taxbody.budbody{grid-template-columns:minmax(0,1fr)}}
+tr.grp td{background:var(--bg);font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left!important}
 #importNote{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 #importNote[hidden]{display:none}
 #importNote button{padding:3px 10px;font-size:.82rem}
@@ -240,9 +286,9 @@ tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
 .taxin .f:has(select){grid-template-columns:minmax(0,1fr)}
 .taxin .f:has(select) .inp{max-width:100%}
 #nqyears{max-height:300px;overflow:auto;margin-top:8px}
-#projsec .taxin fieldset,#nwsec .taxin fieldset,#spendsec .taxin fieldset,#lolsec .taxin fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 6px;margin:0 0 14px;background:var(--surface)}
-#projsec .taxin legend,#nwsec .taxin legend,#spendsec .taxin legend,#lolsec .taxin legend{display:flex;align-items:center;gap:8px;font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;padding:0 6px;margin:0 0 4px}
-#projsec .taxin legend .num,#nwsec .taxin legend .num,#spendsec .taxin legend .num,#lolsec .taxin legend .num,.ingrp legend .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.74rem;flex:none}
+#spsec .taxin fieldset,#projsec .taxin fieldset,#nwsec .taxin fieldset,#spendsec .taxin fieldset,#lolsec .taxin fieldset,#budsec .taxin fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 6px;margin:0 0 14px;background:var(--surface)}
+#spsec .taxin legend,#projsec .taxin legend,#nwsec .taxin legend,#spendsec .taxin legend,#lolsec .taxin legend,#budsec .taxin legend{display:flex;align-items:center;gap:8px;font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;padding:0 6px;margin:0 0 4px}
+#spsec .taxin legend .num,#projsec .taxin legend .num,#nwsec .taxin legend .num,#spendsec .taxin legend .num,#lolsec .taxin legend .num,#budsec .taxin legend .num,.ingrp legend .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.74rem;flex:none}
 .psub{margin:12px 0 8px;padding-top:10px;border-top:1px dashed var(--line);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .psub.first{margin-top:4px;padding-top:0;border-top:0}
 .tblnote{color:var(--muted);font-size:.8rem;margin:6px 0 0}
@@ -432,26 +478,31 @@ tr.cur td{background:var(--now);font-weight:600}
 
 <div class="wrap" id="pageTop" tabindex="-1">
   <h1>Pilot Pay-Taxes-Spending-Balances-Net Worth Calculator</h1>
+  <p class="verline" id="verline"></p>
   <p class="lede">Enter your dates, average TFP, per diem, vacation cash-in, sick bank and plan percentages. The calculator works out a year of pay, STI and LTI incentives, per diem, 401(k), cash balance plan and excess income using the 2024 SWAPA pay rates, the CBA’s plan rules and IRS limits, and can model a loss of license or no new contract after 2028. It stops at your retirement date.</p>
 
   <div class="note warn" role="note" style="margin:0 0 14px"><b>Disclaimer:</b> This calculator is for educational purposes only and is not financial or tax advice. Results are estimates based on the inputs and assumptions shown; consult a qualified financial or tax professional before making decisions. Tax, IRA, Social Security and Medicare figures are current as of November 2026 (including the IRS 2027 announcements); later years are projected and should be updated when new figures are published.</div>
+  <div class="note" id="whatsnew" hidden role="status"></div>
   <div class="topbar"><button type="button" id="summaryBtn" class="primary">Create summary</button><button type="button" id="resetAllBtn">Reset all inputs</button><button type="button" id="saveBtn">Save inputs</button><button type="button" id="loadBtn">Restore saved inputs</button><button type="button" id="clearSaveBtn">Clear saved</button><button type="button" id="lockBtn" hidden title="Forget the passphrase and clear your numbers from the screen. Saved data stays saved, encrypted.">Lock</button><button type="button" id="importBtn" title="Load the inputs from a summary PDF or .html file you saved earlier. You can also drag the file onto this page.">Load from a summary file</button><input type="file" id="importFile" accept=".pdf,.html,.htm,application/pdf,text/html" hidden><span id="saveStatus">Inputs not saved yet.</span><div class="theme" role="group" aria-label="Color theme"><button type="button" data-th="auto" aria-pressed="true">Auto</button><button type="button" data-th="light" aria-pressed="false">Light</button><button type="button" data-th="dark" aria-pressed="false">Dark</button></div><p class="sr-only" id="srstat" role="status" aria-live="polite"></p></div>
   <div class="note" id="importNote" hidden role="status"></div>
-  <nav class="secnav" aria-label="Jump to a section"><span>Jump to:</span><a href="#out">Pay and plans</a><a href="#taxsec">Tax estimate</a><a href="#lolsec">Loss of license</a><a href="#projsec">Retirement accounts</a><a href="#spendsec">Spending</a><a href="#chartsec">Balances by year</a><a href="#nwsec">Net worth</a><a href="#scensec">Saved scenarios</a><a href="#mcsec">Will my money last?</a><a href="#inflsec">Inflation calculator</a><a href="#glosssec">How it works</a></nav>
+  <nav class="secnav" aria-label="Jump to a section"><span>Jump to:</span><a href="#spsec">Spouse</a><a href="#out">Pay and plans</a><a href="#taxsec">Tax estimate</a><a href="#lolsec">Disability</a><a href="#projsec">Retirement accounts</a><a href="#spendsec">Spending</a><a href="#budsec">Budget</a><a href="#chartsec">Balances by year</a><a href="#nwsec">Net worth</a><a href="#scensec">Saved scenarios</a><a href="#mcsec">Will my money last?</a><a href="#inflsec">Inflation calculator</a><a href="#glosssec">How it works</a><a href="#versec">Version history</a></nav>
   <section class="panel takeaways" id="takeaways" aria-label="Key takeaways"></section>
   <nav class="sidenav" id="sidenav" aria-label="Sections"><div class="snhd"><span>Sections</span><button type="button" id="snHide" aria-label="Hide section menu" title="Hide">Hide</button></div><ol>
     <li><a href="#inputsPanel">Inputs</a></li>
+    <li><a href="#spsec">Spouse</a></li>
     <li><a href="#out">Pay and plans</a></li>
     <li><a href="#taxsec">Tax estimate</a></li>
     <li><a href="#lolsec">Disability</a></li>
     <li><a href="#projsec">Retirement accounts</a></li>
     <li><a href="#spendsec">Spending</a></li>
+    <li><a href="#budsec">Budget</a></li>
     <li><a href="#chartsec">Balances by year</a></li>
     <li><a href="#nwsec">Net worth</a></li>
     <li><a href="#scensec">Saved scenarios</a></li>
     <li><a href="#mcsec">Will my money last?</a></li>
     <li><a href="#inflsec">Inflation calculator</a></li>
     <li><a href="#glosssec">How it works</a></li>
+    <li><a href="#versec">Version history</a></li>
     <li class="sntop"><a href="#pageTop">Back to top</a></li></ol></nav>
   <button type="button" class="snfab" id="snFab" aria-controls="sidenav" aria-expanded="false">Sections</button>
   <div class="layout">
@@ -513,7 +564,7 @@ tr.cur td{background:var(--now);font-weight:600}
           <legend>Sick leave</legend>
           <div class="f"><label for="sick">Current sick bank (TFP)<small>as of today; grows 10% of TFP flown, up to 1,600</small></label><div class="inp"><input id="sick" type="number" min="0" max="1600" step="0.01" inputmode="decimal"></div><div class="err" id="sick_e" hidden></div></div>
           <div class="f"><label for="medprem">Retiree medical premium ($/month)<small>COBRA rate for your plan; values the sick bank left at retirement (10 TFP buys 1 month)</small></label><div class="inp"><input id="medprem" type="number" min="0" max="20000" step="10" inputmode="decimal"></div><div class="err" id="medprem_e" hidden></div></div>
-          <p class="hint">Loss of license dates and sick bank use are in the <a href="#lolsec" class="tolol">Loss of license</a> section.</p>
+          <p class="hint">Loss of license dates and sick bank use are in <a class="secref" data-sec="lolsec" href="#lolsec"></a>.</p>
         </fieldset>
         <p class="hint m-0-10">Taxes, accounts and your home are below; open a group to edit it. Disability, spending and other what-ifs are on their own cards.</p>
         <details class="ingrp" id="igtax"><summary>Taxes</summary><div class="taxin">
@@ -526,7 +577,7 @@ tr.cur td{background:var(--now);font-weight:600}
           </fieldset>
           <fieldset class="box">
             <legend>Other income and deductions</legend>
-            <div class="f"><label for="toth">Other taxable income ($)<small>interest, etc. (enter spouse wages in the spouse section)</small></label><div class="inp"><input id="toth" type="number" min="0" step="100" inputmode="decimal"></div></div>
+            <div class="f"><label for="toth">Other taxable income ($)<small>interest, etc. (enter spouse wages in <a class="secref" data-sec="spsec" href="#spsec"></a>)</small></label><div class="inp"><input id="toth" type="number" min="0" step="100" inputmode="decimal"></div></div>
             <div class="f"><label for="tpre">Other pre-tax deductions ($)<small>health premiums, etc. (HSA has its own setting below)</small></label><div class="inp"><input id="tpre" type="number" min="0" step="100" inputmode="decimal"></div></div>
             <div class="f"><label for="thsa">HSA contributions<small>the yearly maximum, through payroll, while working and before 65</small></label><div class="inp"><select id="thsa"><option value="off">Off</option><option value="self">Individual (self-only)</option><option value="family">Family</option></select></div></div>
             <div class="f"><label for="thsastop">Last year of HSA contributions<small>blank: until retirement or 65</small></label><div class="inp"><input id="thsastop" type="number" min="2024" max="2100" step="1" inputmode="numeric" placeholder="until retirement"></div></div>
@@ -545,7 +596,7 @@ tr.cur td{background:var(--now);font-weight:600}
             <div class="f"><label for="tlocal">Local income tax rate<small>city or county, e.g. NYC or a Maryland county; 0 if none</small></label><div class="inp pct"><input id="tlocal" type="number" min="0" max="15" step="0.01" inputmode="decimal"></div></div>
             <p class="explain" id="statenote" style="font-size:.78rem;margin:2px 0 0"></p>
           </fieldset>
-          <p class="explain sm m0">Tax brackets, the standard deduction and credits after 2027 grow with the expected inflation set under Retirement accounts in the Inputs panel, the same rate used everywhere else.</p>
+          <p class="explain sm m0">Tax brackets, the standard deduction and credits after 2027 grow with the expected inflation set under Retirement accounts below, the same rate used everywhere else.</p>
               </div></details>
         <details class="ingrp" id="igret"><summary>Retirement accounts</summary><div class="taxin">
           <fieldset class="box">
@@ -597,7 +648,7 @@ tr.cur td{background:var(--now);font-weight:600}
               <div id="nqyears"></div>
               <div class="btnrow mt8"><button type="button" id="nqReset">Use the default for every year</button></div>
             </details>
-            <p class="explain" style="font-size:.78rem;margin:0 0 8px">Deferrals are added to the non-qualified plan balance entered in section 1.</p>
+            <p class="explain" style="font-size:.78rem;margin:0 0 8px">Deferrals are added to the non-qualified plan balance entered in step 1, Your balances today.</p>
             <div class="f"><label for="pnqn">Payout after retirement<small>equal yearly installments, starting the year after retiring; taxable when paid</small></label><div class="inp"><select id="pnqn"><option value="1">1 installment</option><option value="2">2 installments</option><option value="3">3 installments</option><option value="4">4 installments</option><option value="5">5 installments</option></select></div></div>
           </fieldset>
           <fieldset class="box">
@@ -607,37 +658,12 @@ tr.cur td{background:var(--now);font-weight:600}
           </fieldset>
           <fieldset class="box">
             <legend><span class="num">5</span>Income in retirement</legend>
-            <p class="hint m-0-8">Spending in retirement is set in the <a href="#spendsec" class="tospend">Spending</a> section.</p>
+            <p class="hint m-0-8">Spending in retirement is set in step 2 of <a class="secref" data-sec="spendsec" href="#spendsec"></a>.</p>
             <div class="f"><label for="pother">Other taxable retirement income ($/yr)<small>today’s dollars: pension, annuity, etc. (not Social Security)</small></label><div class="inp"><input id="pother" type="number" min="0" step="1000" inputmode="decimal"></div></div>
             <div class="f"><label for="pothstart">Other retirement income starts in<small>year; blank: the year after you retire</small></label><div class="inp"><input id="pothstart" type="number" min="2024" max="2120" step="1" inputmode="numeric" placeholder="after retiring"></div></div>
             <div class="f"><label for="pend">Project through age</label><div class="inp"><input id="pend" type="number" min="60" max="120" step="1" inputmode="numeric"></div></div>
           </fieldset>
-          <fieldset class="box">
-            <legend><span class="num">6</span>Spouse (married filing jointly)</legend>
-            <h4 class="psub first">About your spouse</h4>
-            <div class="f"><label for="psdob">Spouse date of birth<small>mm/dd/yyyy; blank: same age as you</small></label><div class="inp"><input id="psdob" inputmode="numeric" placeholder="mm/dd/yyyy" maxlength="10"></div></div>
-            <div class="f"><label for="pssp">Spouse Social Security at full retirement age ($/month)<small>their own benefit, today’s dollars; a spousal benefit of up to half of yours is added</small></label><div class="inp"><input id="pssp" type="text" inputmode="numeric"></div></div>
-            <div class="f"><label for="psage">Spouse starts Social Security at age</label><div class="inp"><input id="psage" type="number" min="62" max="70" step="1" inputmode="numeric"></div></div>
-            <h4 class="psub">Spouse IRA while working</h4>
-            <label class="chk m-0-10"><input type="checkbox" id="psira"><span>Fund a spouse IRA<small>in years you or your spouse still work; without spouse accounts it goes into your IRAs</small></span></label>
-            <label class="chk m-0-10"><input type="checkbox" id="psirmax" checked><span>Maximize spouse IRA<small>contribute the IRS limit each year, including the age 50+ catch-up</small></span></label>
-            <div class="f"><label for="psiraamt">Spouse yearly IRA contribution ($)<small>used when not maximizing; held to the IRS limit</small></label><div class="inp"><input id="psiraamt" type="text" inputmode="numeric"></div></div>
-            <div class="f"><label for="psiratype">Spouse contributes to</label><div class="inp"><select id="psiratype"><option value="trad">Traditional IRA</option><option value="roth">Roth IRA</option><option value="backdoor">Roth conversion (backdoor)</option></select></div></div>
-            <h4 class="psub">Spouse 401k and IRAs</h4>
-            <label class="chk m-0-10"><input type="checkbox" id="psacct"><span>Spouse has retirement accounts<small>401k and IRAs in your spouse’s name, with their own RMDs</small></span></label>
-            <div id="spacct">
-              <div class="f"><label for="pst401">Spouse traditional 401k ($)</label><div class="inp"><input id="pst401" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="psr401">Spouse Roth 401k ($)</label><div class="inp"><input id="psr401" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="pstira">Spouse traditional IRA ($)</label><div class="inp"><input id="pstira" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="psrira">Spouse Roth IRA ($)</label><div class="inp"><input id="psrira" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="psw">Spouse wages ($/yr)<small>today’s dollars, taxable until the spouse retires</small></label><div class="inp"><input id="psw" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="ps401">Spouse 401k contributions ($/yr)<small>today’s dollars, including any employer money</small></label><div class="inp"><input id="ps401" type="text" inputmode="numeric"></div></div>
-              <div class="f"><label for="ps401t">Spouse 401k contributions go to</label><div class="inp"><select id="ps401t"><option value="trad">Traditional (pre-tax)</option><option value="roth">Roth (after-tax)</option></select></div></div>
-              <div class="f"><label for="psret">Spouse works through year<small>blank: your final year of pay</small></label><div class="inp"><input id="psret" type="number" min="2024" max="2100" step="1" inputmode="numeric"></div></div>
-            </div>
-            <h4 class="psub">Survivor</h4>
-            <div class="f"><label for="psurv">Survivor year<small>blank: none. After this year you file Single and keep the larger Social Security benefit</small></label><div class="inp"><input id="psurv" type="number" min="2024" max="2120" step="1" inputmode="numeric"></div></div>
-          </fieldset>
+          <p class="hint m-0-10">Your spouse’s dates, Social Security, IRA, 401k, wages, Roth conversions and survivor year are in <a class="secref" data-sec="spsec" href="#spsec"></a>.</p>
         </div></details>
         <details class="ingrp" id="ignw"><summary>Home, mortgage and other assets</summary><div class="taxin">
 
@@ -679,7 +705,7 @@ tr.cur td{background:var(--now);font-weight:600}
             <div class="f"><label for="nwoth">Other assets ($)<small>other real estate, 529 plans, business, valuables (not the HSA; its balance is under Retirement accounts)</small></label><div class="inp"><input id="nwoth" type="text" inputmode="numeric"></div></div>
             <div class="f"><label for="nwdebt">Other debts ($)<small>car loans, credit cards, student loans, HELOC</small></label><div class="inp"><input id="nwdebt" type="text" inputmode="numeric"></div></div>
           </fieldset>
-          <p class="explain sm m0">Retirement and investment balances come from the retirement accounts section. Cash, vehicles, other assets and debts are held at today’s amounts in the projection.</p>
+          <p class="explain sm m0">Retirement and investment balances come from Retirement accounts above (step 1, Your balances today). Cash, vehicles, other assets and debts are held at today’s amounts in the projection.</p>
               </div></details>
         <details class="adv">
           <summary>Assumptions for future years</summary>
@@ -691,6 +717,59 @@ tr.cur td{background:var(--now);font-weight:600}
       </form>
     </aside>
 
+  <details class="panel taxsec" id="spsec">
+    <summary><span class="t">Spouse</span><span class="s" id="spsum"></span></summary>
+    <div class="sec-body">
+      <div class="note warn mb12" id="spfsnote" hidden>Filing status is not Married filing jointly (under Taxes in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>), so these inputs are not used.</div>
+      <form class="taxin spform" onsubmit="return false" autocomplete="off" aria-label="Spouse inputs">
+        <fieldset>
+          <legend><span class="num">1</span>About your spouse</legend>
+            <div class="f"><label for="psdob">Spouse date of birth<small>mm/dd/yyyy; blank: same age as you</small></label><div class="inp"><input id="psdob" inputmode="numeric" placeholder="mm/dd/yyyy" maxlength="10"></div></div>
+            <div class="f"><label for="pssp">Spouse Social Security at full retirement age ($/month)<small>their own benefit, today’s dollars; a spousal benefit of up to half of yours is added</small></label><div class="inp"><input id="pssp" type="text" inputmode="numeric"></div></div>
+            <div class="f"><label for="psage">Spouse starts Social Security at age</label><div class="inp"><input id="psage" type="number" min="62" max="70" step="1" inputmode="numeric"></div></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="num">2</span>Spouse IRA while working</legend>
+            <label class="chk m-0-10"><input type="checkbox" id="psira"><span>Fund a spouse IRA<small>in years you or your spouse still work; without spouse accounts it goes into your IRAs</small></span></label>
+            <label class="chk m-0-10"><input type="checkbox" id="psirmax" checked><span>Maximize spouse IRA<small>contribute the IRS limit each year, including the age 50+ catch-up</small></span></label>
+            <div class="f"><label for="psiraamt">Spouse yearly IRA contribution ($)<small>used when not maximizing; held to the IRS limit</small></label><div class="inp"><input id="psiraamt" type="text" inputmode="numeric"></div></div>
+            <div class="f"><label for="psiratype">Spouse contributes to</label><div class="inp"><select id="psiratype"><option value="trad">Traditional IRA</option><option value="roth">Roth IRA</option><option value="backdoor">Roth conversion (backdoor)</option></select></div></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="num">3</span>Spouse 401k, IRAs and wages</legend>
+            <label class="chk m-0-10"><input type="checkbox" id="psacct"><span>Spouse has retirement accounts<small>401k and IRAs in your spouse’s name, with their own RMDs</small></span></label>
+            <div id="spacct">
+              <div class="f"><label for="pst401">Spouse traditional 401k ($)</label><div class="inp"><input id="pst401" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="psr401">Spouse Roth 401k ($)</label><div class="inp"><input id="psr401" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="pstira">Spouse traditional IRA ($)</label><div class="inp"><input id="pstira" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="psrira">Spouse Roth IRA ($)</label><div class="inp"><input id="psrira" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="psw">Spouse wages ($/yr)<small>today’s dollars, taxable until the spouse retires</small></label><div class="inp"><input id="psw" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="ps401">Spouse 401k contributions ($/yr)<small>today’s dollars, including any employer money</small></label><div class="inp"><input id="ps401" type="text" inputmode="numeric"></div></div>
+              <div class="f"><label for="ps401t">Spouse 401k contributions go to</label><div class="inp"><select id="ps401t"><option value="trad">Traditional (pre-tax)</option><option value="roth">Roth (after-tax)</option></select></div></div>
+              <div class="f"><label for="psret">Spouse works through year<small>blank: your final year of pay</small></label><div class="inp"><input id="psret" type="number" min="2024" max="2100" step="1" inputmode="numeric"></div></div>
+            </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="num">4</span>Roth conversions for your spouse</legend>
+            <div class="f"><label for="psrcmode">Convert your spouse’s traditional money to Roth</label><div class="inp"><select id="psrcmode"><option value="with">Together with yours</option><option value="off">Off</option><option value="fill">Fill up to a tax bracket</option><option value="amount">A set amount each year</option></select></div></div>
+            <p class="explain sm m-0-8 blk" id="psrcnote"></p>
+            <div id="psrcfields">
+            <div class="f"><label for="psrcfill">Fill up to the top of<small>after your own conversion that year</small></label><div class="inp"><select id="psrcfill"><option value="1">12% bracket</option><option value="2">22% bracket</option><option value="3">24% bracket</option><option value="4">32% bracket</option></select></div></div>
+            <div class="f"><label for="psrcamt">Amount each year ($)<small>today’s dollars, grown with inflation</small></label><div class="inp"><input id="psrcamt" type="text" inputmode="numeric"></div></div>
+            <div class="f"><label for="psrcfrom">From year<small>blank: the year after you have both stopped working; never before the year after you retire</small></label><div class="inp"><input id="psrcfrom" type="number" min="2024" max="2100" step="1" inputmode="numeric"></div></div>
+            <div class="f"><label for="psrcto">Through year<small>blank: the year before your spouse’s RMDs start</small></label><div class="inp"><input id="psrcto" type="number" min="2024" max="2100" step="1" inputmode="numeric"></div></div>
+            <div class="f"><label for="psrctax">Pay the conversion tax from</label><div class="inp"><select id="psrctax"><option value="conv">The converted money</option><option value="outside">Outside savings (not modeled)</option></select></div></div>
+            <label class="chk m-0-10"><input type="checkbox" id="psrcirmaa"><span>Keep income under the first Medicare surcharge (IRMAA) level<small>from age 63, because Medicare looks back two years</small></span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="num">5</span>Survivor</legend>
+            <div class="f"><label for="psurv">Survivor year<small>blank: none. After this year you file Single and keep the larger Social Security benefit</small></label><div class="inp"><input id="psurv" type="number" min="2024" max="2120" step="1" inputmode="numeric"></div></div>
+        </fieldset>
+      </form>
+    </div>
+  </details>
+    <div class="outhead" id="outhead"><h2>Pay and plans</h2></div>
     <main id="out"></main>
   </div>
 
@@ -701,7 +780,7 @@ tr.cur td{background:var(--now);font-weight:600}
         <fieldset>
           <legend>Show</legend>
           <div class="f"><label for="tyear">Tax year<small>any year, working or retired</small></label><div class="inp"><select id="tyear"><option value="">Same as calculator year</option></select></div></div>
-          <p class="hint">Filing status, income, deductions, HSA and state are in the Inputs panel under Taxes.</p>
+          <p class="hint">Filing status, income, deductions, HSA and state are under Taxes in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>.</p>
         </fieldset>
       </form>
       <div id="taxout"></div>
@@ -711,7 +790,7 @@ tr.cur td{background:var(--now);font-weight:600}
         <div class="hd"><h3>Federal tax rates by year</h3></div>
         <div class="chlegend vizc" id="ratelegend"></div>
         <div class="vizc" id="ratechart"></div>
-        <p class="explain m-8-0">Use this to spot Roth conversion years. Years with a low marginal bracket, usually after retirement and before Social Security and RMDs, are when moving traditional money to Roth costs the least. Hover a year (or focus the chart and use the arrow keys) to see its room before the next bracket: about how much you could convert or withdraw without moving into a higher bracket. Each year uses the same calculation as the estimate above, including withdrawals, RMDs, Social Security, LTI vesting and non-qualified payouts; any other income and capital gains entered in the tax section are counted in every year. Conversions themselves are not added. Effective rate is federal income tax divided by total income, including all Social Security.</p>
+        <p class="explain m-8-0">Use this to spot Roth conversion years. Years with a low marginal bracket, usually after retirement and before Social Security and RMDs, are when moving traditional money to Roth costs the least. Hover a year (or focus the chart and use the arrow keys) to see its room before the next bracket: about how much you could convert or withdraw without moving into a higher bracket. Each year uses the same calculation as the estimate above, including withdrawals, RMDs, Social Security, LTI vesting and non-qualified payouts; any other income and capital gains entered under Taxes in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> are counted in every year. Conversions themselves are not added. Effective rate is federal income tax divided by total income, including all Social Security.</p>
       </div>
       <details class="adv" style="margin-top:18px"><summary>Taxes and Medicare surcharges by year (table)</summary>
         <div class="scroll" style="max-height:520px;margin-top:10px" id="yrtaxtable"></div>
@@ -774,7 +853,7 @@ tr.cur td{background:var(--now);font-weight:600}
       <form class="taxin" onsubmit="return false" autocomplete="off" aria-label="Spending inputs">
         <fieldset>
           <legend><span class="num">1</span>Spending while working</legend>
-          <div class="f"><label for="sdes">Desired spending ($/month)<small>today’s dollars, grown with inflation, not counting mortgage payments (they come from Home, mortgage and other assets in the Inputs panel); $0 to just see what is available</small></label><div class="inp"><input id="sdes" type="text" inputmode="numeric"></div></div>
+          <div class="f"><label for="sdes">Desired spending ($/month)<small>today’s dollars, grown with inflation, not counting mortgage payments (they come from Home, mortgage and other assets in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>); $0 to just see what is available</small></label><div class="inp"><input id="sdes" type="text" inputmode="numeric"></div></div>
           <label class="chk m-0-10"><input type="checkbox" id="sinv" checked><span>Invest what is left over<small>money left after taxes, contributions and your desired spending goes into the taxable investment account each year</small></span></label>
           <div class="f"><label for="syear">Monthly breakdown for</label><div class="inp"><select id="syear"></select></div></div>
         </fieldset>
@@ -788,6 +867,97 @@ tr.cur td{background:var(--now);font-weight:600}
       <div id="spendout"></div>
     </div>
   </details>
+  <details class="panel taxsec" id="budsec">
+    <summary><span class="t">Budget</span><span class="s" id="budsum"></span></summary>
+    <div class="taxbody budbody">
+      <form class="taxin" onsubmit="return false" autocomplete="off" aria-label="Budget inputs">
+        <fieldset class="bfs">
+          <legend><span class="num">1</span>Already in the calculator</legend>
+          <p class="explain sm m-0-8 blk">Filled in for <span id="budyr">this year</span> from your other inputs, per month. Change them where they are entered.</p>
+          <div class="brow auto"><label for="bauto_tax">Income tax<small>federal, state and local; <a class="secref" data-sec="taxsec" href="#taxsec"></a></small></label><div class="inp"><input id="bauto_tax" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_fica">Social Security and Medicare tax<small><a class="secref" data-sec="spendsec" href="#spendsec"></a></small></label><div class="inp"><input id="bauto_fica" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_k401">Pre-tax self 401k<small>“Less pre-tax self 401k” in <a class="secref" data-sec="taxsec" href="#taxsec"></a></small></label><div class="inp"><input id="bauto_k401" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_hsa">HSA contribution<small>“Less HSA contribution” in <a class="secref" data-sec="taxsec" href="#taxsec"></a></small></label><div class="inp"><input id="bauto_hsa" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_pretax">Other pre-tax deductions<small>health premiums, etc.; “Less other pre-tax deductions” in <a class="secref" data-sec="taxsec" href="#taxsec"></a>, entered under Taxes in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a></small></label><div class="inp"><input id="bauto_pretax" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_contrib">Other savings from pay<small>Roth 401k, non-qualified deferral, IRAs, spouse 401k and IRA; <a class="secref" data-sec="projsec" href="#projsec"></a></small></label><div class="inp"><input id="bauto_contrib" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_prem">SWAPA disability premiums<small><a class="secref" data-sec="lolsec" href="#lolsec"></a></small></label><div class="inp"><input id="bauto_prem" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+          <div class="brow auto"><label for="bauto_mort">Mortgage payments<small>principal and interest, home and vacation home; <a class="secref" data-sec="nwsec" href="#nwsec"></a></small></label><div class="inp"><input id="bauto_mort" type="text" readonly tabindex="-1" aria-readonly="true"></div></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Housing">
+          <legend><span class="num">2</span>Housing</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_rent">Rent<small>if you rent</small></label><div class="inp"><input id="bud_rent" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_rent" checked><span class="vh">Rent: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_proptax">Property taxes<small>if not paid through the mortgage escrow</small></label><div class="inp"><input id="bud_proptax" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_proptax" checked><span class="vh">Property taxes: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_homeins">Homeowners or renters insurance<small>if not in escrow</small></label><div class="inp"><input id="bud_homeins" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_homeins" checked><span class="vh">Homeowners or renters insurance: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_hoa">HOA dues</label><div class="inp"><input id="bud_hoa" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_hoa" checked><span class="vh">HOA dues: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_util">Utilities<small>electric, gas, water, trash</small></label><div class="inp"><input id="bud_util" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_util" checked><span class="vh">Utilities: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_comm">Internet, phone and TV</label><div class="inp"><input id="bud_comm" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_comm" checked><span class="vh">Internet, phone and TV: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_homemaint">Home maintenance and repairs</label><div class="inp"><input id="bud_homemaint" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_homemaint" checked><span class="vh">Home maintenance and repairs: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Transportation">
+          <legend><span class="num">3</span>Transportation</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_carpay">Car payments</label><div class="inp"><input id="bud_carpay" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_carpay" checked><span class="vh">Car payments: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_fuel">Fuel and charging</label><div class="inp"><input id="bud_fuel" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_fuel" checked><span class="vh">Fuel and charging: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_autoins">Auto insurance</label><div class="inp"><input id="bud_autoins" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_autoins" checked><span class="vh">Auto insurance: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_carmaint">Vehicle maintenance and registration</label><div class="inp"><input id="bud_carmaint" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_carmaint" checked><span class="vh">Vehicle maintenance and registration: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_commute">Parking, tolls and commuting<small>crew parking, getting to base</small></label><div class="inp"><input id="bud_commute" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_commute"><span class="vh">Parking, tolls and commuting: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Food">
+          <legend><span class="num">4</span>Food</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_groc">Groceries</label><div class="inp"><input id="bud_groc" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_groc" checked><span class="vh">Groceries: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_dining">Dining out and coffee</label><div class="inp"><input id="bud_dining" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_dining" checked><span class="vh">Dining out and coffee: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Health">
+          <legend><span class="num">5</span>Health</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_hlthprem">Health insurance premiums<small>only premiums not taken from pay; in retirement, Medicare or COBRA</small></label><div class="inp"><input id="bud_hlthprem" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_hlthprem" checked><span class="vh">Health insurance premiums: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_medoop">Doctor, dental and vision<small>out of pocket</small></label><div class="inp"><input id="bud_medoop" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_medoop" checked><span class="vh">Doctor, dental and vision: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_rx">Prescriptions</label><div class="inp"><input id="bud_rx" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_rx" checked><span class="vh">Prescriptions: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Insurance">
+          <legend><span class="num">6</span>Insurance</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_lifeins">Life insurance</label><div class="inp"><input id="bud_lifeins" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_lifeins" checked><span class="vh">Life insurance: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_othins">Umbrella and other insurance<small>not the SWAPA disability plans, which are already counted</small></label><div class="inp"><input id="bud_othins" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_othins" checked><span class="vh">Umbrella and other insurance: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Family">
+          <legend><span class="num">7</span>Family</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_childcare">Childcare</label><div class="inp"><input id="bud_childcare" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_childcare"><span class="vh">Childcare: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_school">School and tuition</label><div class="inp"><input id="bud_school" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_school"><span class="vh">School and tuition: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_kids">Kids’ activities and allowances</label><div class="inp"><input id="bud_kids" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_kids"><span class="vh">Kids’ activities and allowances: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_c529">529 college savings</label><div class="inp"><input id="bud_c529" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_c529"><span class="vh">529 college savings: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_pets">Pet care</label><div class="inp"><input id="bud_pets" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_pets" checked><span class="vh">Pet care: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Personal">
+          <legend><span class="num">8</span>Personal</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_clothes">Clothing</label><div class="inp"><input id="bud_clothes" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_clothes" checked><span class="vh">Clothing: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_care">Personal care<small>haircuts, toiletries</small></label><div class="inp"><input id="bud_care" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_care" checked><span class="vh">Personal care: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_fitness">Gym and recreation</label><div class="inp"><input id="bud_fitness" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_fitness" checked><span class="vh">Gym and recreation: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_subs">Subscriptions and memberships<small>streaming, apps, clubs</small></label><div class="inp"><input id="bud_subs" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_subs" checked><span class="vh">Subscriptions and memberships: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_fun">Hobbies and entertainment</label><div class="inp"><input id="bud_fun" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_fun" checked><span class="vh">Hobbies and entertainment: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Travel and giving">
+          <legend><span class="num">9</span>Travel and giving</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_travel">Vacations and travel</label><div class="inp"><input id="bud_travel" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_travel" checked><span class="vh">Vacations and travel: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_gifts">Gifts and holidays</label><div class="inp"><input id="bud_gifts" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_gifts" checked><span class="vh">Gifts and holidays: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_charity">Charitable giving</label><div class="inp"><input id="bud_charity" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_charity" checked><span class="vh">Charitable giving: also in retirement</span></label></div>
+        </fieldset>
+        <fieldset class="bfs" data-bgrp="Debt, savings and other">
+          <legend><span class="num">10</span>Debt, savings and other</legend>
+          <div class="brow bhd" aria-hidden="true"><span></span><span>$ / month</span><span>In retirement</span></div>
+          <div class="brow"><label for="bud_debt">Credit card and loan payments<small>other than the mortgage and car payments</small></label><div class="inp"><input id="bud_debt" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_debt" checked><span class="vh">Credit card and loan payments: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_save">Other savings<small>emergency fund, brokerage; not the 401k, IRA or HSA</small></label><div class="inp"><input id="bud_save" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_save"><span class="vh">Other savings: also in retirement</span></label></div>
+          <div class="brow"><label for="bud_misc">Everything else</label><div class="inp"><input id="bud_misc" class="bud" type="text" inputmode="numeric"></div><label class="bret" title="Still spend this in retirement"><input type="checkbox" id="budr_misc" checked><span class="vh">Everything else: also in retirement</span></label></div>
+        </fieldset>
+      </form>
+      <div id="budout"></div>
+    </div>
+  </details>
   <details class="panel taxsec" id="chartsec">
     <summary><span class="t">Account balances by year</span><span class="s" id="chartsum"></span></summary>
     <div class="sec-body">
@@ -796,7 +966,7 @@ tr.cur td{background:var(--now);font-weight:600}
           <div class="segbtn" role="group" aria-label="Dollar basis"><button type="button" id="chNom" aria-pressed="true">Future dollars</button><button type="button" id="chReal" aria-pressed="false">Today’s dollars</button></div></div>
         <div class="chlegend vizc" id="chlegend"></div>
         <div class="vizc" id="chartout"></div>
-        <p class="explain m-8-0">Each bar is one year’s year-end total across your accounts: your and your spouse’s retirement accounts, LUV stock, the HSA and taxable investments from the retirement accounts section, plus cash and savings from Home, mortgage and other assets (held at today’s amount, as in Net worth). Hover a bar (or focus the chart and use the arrow keys) for each account’s balance. The exact numbers for every year are in the table in the retirement accounts section.</p>
+        <p class="explain m-8-0">Each bar is one year’s year-end total across your accounts: your and your spouse’s retirement accounts, LUV stock, the HSA and taxable investments from <a class="secref" data-sec="projsec" href="#projsec"></a>, plus cash and savings from Home, mortgage and other assets in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> (held at today’s amount, as in <a class="secref" data-sec="nwsec" href="#nwsec"></a>). Hover a bar (or focus the chart and use the arrow keys) for each account’s balance. The exact numbers for every year are in the table in <a class="secref" data-sec="projsec" href="#projsec"></a>.</p>
       </div>
     </div>
   </details>
@@ -820,9 +990,9 @@ tr.cur td{background:var(--now);font-weight:600}
       <form class="taxin" onsubmit="return false" autocomplete="off" aria-label="Monte Carlo inputs">
         <fieldset>
           <legend>Spending</legend>
-          <div class="f"><label for="mcsrc">Yearly withdrawal from savings</label><div class="inp"><select id="mcsrc"><option value="p5">Same as section 5</option><option value="gross">Amount below, before tax</option><option value="net">Amount below, after tax</option></select></div></div>
+          <div class="f"><label for="mcsrc">Yearly withdrawal from savings</label><div class="inp"><select id="mcsrc"><option value="p5" data-sectext="Same as {spendsec}, step 2">Same as the Spending section</option><option value="gross">Amount below, before tax</option><option value="net">Amount below, after tax</option></select></div></div>
           <div class="f"><label for="mcspend">Amount ($/yr)<small>today’s dollars, grown with each scenario’s inflation</small></label><div class="inp"><input id="mcspend" type="text" inputmode="numeric"></div></div>
-          <div class="f"><label for="mcss">Social Security, pensions and spouse wages<small>compared with the withdrawal</small></label><div class="inp"><select id="mcss"><option value="extra">Extra, on top of it (as in section 5)</option><option value="cover">Cover part of it first</option></select></div></div>
+          <div class="f"><label for="mcss">Social Security, pensions and spouse wages<small>compared with the withdrawal</small></label><div class="inp"><select id="mcss"><option value="extra" data-sectext="Extra, on top of it, as in {spendsec}">Extra, on top of it, as in the Spending section</option><option value="cover">Cover part of it first</option></select></div></div>
           <div class="f"><label for="mctax">Average tax rate in retirement<small>blank uses the projection’s rate</small></label><div class="inp pct"><input id="mctax" type="number" min="0" max="60" step="0.5" inputmode="decimal"></div></div>
         </fieldset>
         <fieldset>
@@ -871,7 +1041,7 @@ tr.cur td{background:var(--now);font-weight:600}
         <p class="explain" id="inftsub" style="margin:8px 0"></p>
         <div class="scroll" style="max-height:420px" id="inftbl"><table><thead><tr><th>Year</th><th>Equivalent value</th><th>CPI-U</th><th>Inflation that year</th></tr></thead><tbody id="inftb"></tbody></table></div>
       </details>
-      <p class="explain" style="font-size:.8rem;margin:12px 0 0;display:block">Source: U.S. Bureau of Labor Statistics, CPI-U, U.S. city average, all items, annual averages (1982–84 = 100). 2025 is the 2024 average carried forward by BLS’s published 2.7% annual change. 2026 uses the latest monthly index, October 2026 (337.511), since the full-year average won’t exist until January 2027. <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener">bls.gov/cpi</a>. This is past inflation; the projections elsewhere use the expected inflation set under Retirement accounts in the Inputs panel.</p>
+      <p class="explain" style="font-size:.8rem;margin:12px 0 0;display:block">Source: U.S. Bureau of Labor Statistics, CPI-U, U.S. city average, all items, annual averages (1982–84 = 100). 2025 is the 2024 average carried forward by BLS’s published 2.7% annual change. 2026 uses the latest monthly index, October 2026 (337.511), since the full-year average won’t exist until January 2027. <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener">bls.gov/cpi</a>. This is past inflation; the projections elsewhere use the expected inflation set under Retirement accounts in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>.</p>
     </div>
   </details>
 
@@ -880,16 +1050,18 @@ tr.cur td{background:var(--now);font-weight:600}
     <div class="sec-body"><div class="howto">
         <h3>How each section works</h3>
         <p>The calculator builds your picture in layers: first your pay, then the tax on it, then how your savings grow and are taxed in retirement. Each section feeds the next.</p>
-        <p><b>Section numbers and printing:</b> the side menu numbers each section 1, 2, 3 and so on. Every section has a <b>Print section</b> button (on its title bar, or at the top for the Inputs panel and the pay results). It prints only that section, under a header with its number, its name and the date and time it was generated. To save it as a PDF, choose “Save as PDF” as the printer; the suggested file name starts with the date. A printed section shows the values you have entered, and the Inputs section prints with all of its groups open. Printing always uses the light colors, even when the page is dark.</p>
-        <p><b>Where the inputs are:</b> everything about you and your money is in the <b>Inputs</b> panel at the top: pay and pilot details at the top, then three groups you can open: <b>Taxes</b> (filing status, deductions, HSA, Roth 401k choices, capital gains and state), <b>Retirement accounts</b> (balances and the tracker loader, growth assumptions, saving, Social Security, retirement income and spouse) and <b>Home, mortgage and other assets</b>. Inputs that set up a what-if for one card stay on that card: the tax year shown, the disability date and plans, desired spending, Roth conversions, the Monte Carlo settings and the inflation calculator.</p>
+        <p><b>Section numbers and printing:</b> every section shows its number on its title bar, the same number as in the side menu and the Jump to links, and the text refers to sections by that number, such as “<span data-sectext="{spendsec}"></span>”. Every section has a <b>Print section</b> button (on its title bar, or at the top for <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> and <a class="secref" data-sec="out" href="#out"></a>). It prints only that section, under a header with its number, its name and the date and time it was generated. To save it as a PDF, choose “Save as PDF” as the printer; the suggested file name starts with the date. A printed section shows the values you have entered, and <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> prints with all of its groups open. Printing always uses the light colors, even when the page is dark.</p>
+        <p><b>Where the inputs are:</b> everything about you and your money is in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> at the top: pay and pilot details at the top, then three groups you can open: <b>Taxes</b> (filing status, deductions, HSA, Roth 401k choices, capital gains and state), <b>Retirement accounts</b> (balances and the tracker loader, growth assumptions, saving, Social Security, retirement income and spouse) and <b>Home, mortgage and other assets</b>. Inputs that set up a what-if for one card stay on that card: the tax year shown, the disability date and plans, desired spending, Roth conversions, the Monte Carlo settings and the inflation calculator.</p>
         <p><b>Getting around:</b> the <b>Sections</b> menu on the right (a button at the bottom right on smaller screens) jumps to any section, opens it if it is closed, and highlights where you are. “Hide” tucks it away; the calculator remembers that choice. <b>Auto / Light / Dark</b> at the top sets the color theme (Auto follows your device). Closed sections update their one-line summary as you type and build the rest when you open them, and the Monte Carlo simulations run in the background, so the page stays quick.</p>
         <h4>Key takeaways</h4>
         <p>A short summary pulled from every section below: this year’s tax, what you may have at retirement, your lowest-tax years, the effect of Roth conversions, when RMDs start, Medicare surcharges and lifetime taxes. It updates whenever you change an input.</p>
+        <h4>Spouse</h4>
+        <p>Everything about your spouse, used when you file married filing jointly: date of birth and Social Security, a spouse IRA while working, the spouse’s own 401k, IRAs, wages and how long they work, Roth conversions for the spouse, and a survivor year. Spouse Roth conversions can go together with yours (your settings, converting your spouse’s traditional money after yours), be off, or have their own bracket or yearly amount and years. Their own conversions are done after yours each year, so they fill whatever room is left in the bracket.</p>
         <h4>Pay and plans</h4>
         <p>Your monthly pay is your average TFP times the hourly rate for your seat (First Officer or Captain) and your year of service, from the SWAPA pay tables. Each month is checked on its own, so an upgrade or a new pay year changes the rate from that month on, and pay stops on your retirement date. STI is a percent of the previous year’s salary; LTI is a percent of this year’s salary, granted as LUV stock. Your own 401k comes out of salary and STI up to the IRS limit for your age. The company’s 401k money (NEC and profit sharing) and the cash balance plan are figured on salary, but the IRS caps how much pay counts and how much can go into the plans; anything over those caps is paid to you as “excess income”. Total compensation adds it all up.</p>
         <p><b>Pay details.</b> ETOPS TFP earns a 5% override and other international TFP a 3% override (CBA §2.J). Per diem is hours away times the hourly rate ($2.90 domestic and $3.45 international in 2024, up 2.5% each January), plus $20 for each flight of 4 hours or more. Vacation can be cashed in by whole weeks (26.25 TFP a week, limited to the vacation you have), paid at the rate of the month you pick; paper bid vacation pays the TFP removed from your line. The “no new contract” option keeps 2028 pay rates and adds the CBA’s 2.5% payment each January from 2030. A new pay year starts on the 1st of the anniversary month when the anniversary falls on the 1st–15th, otherwise the next month (CBA §2.A.2).</p>
         <p><b>Company retirement money by year (CBA §5).</b> The company 401k contribution (NEC) is 17% of pay in 2024–2025 and 18% from 2026; the cash balance plan (MBCBP) is 1% in 2024–2025 and 2% from 2026. The 2026 rates are inputs, so you can change them. NEC starts on your date of hire; cash balance credits start the month after your first seniority anniversary. NEC that does not fit under the IRS annual additions limit goes to the cash balance plan. Your own 401k can be up to 50% of pay through 2025 and 80% from 2026.</p>
-        <p><b>Other income.</b> A yearly amount of income outside Southwest (rental, side work, consulting), in today’s dollars grown with inflation, counted only for the days between its start and end dates. Choose whether it is taxable: taxable income is added to the tax estimate (and to income for the IRA and Medicare limits); non-taxable income is left out of every tax figure. Either way it adds to available spending while you work and counts as outside income in the Monte Carlo simulation. In retirement, it, any pension and Social Security cover your living expenses first, so only the rest is withdrawn from your accounts (after their own tax when the amount is set after tax). Other retirement income (a pension or annuity), under Retirement accounts in the Inputs panel, can start in a year you choose.</p>
+        <p><b>Other income.</b> A yearly amount of income outside Southwest (rental, side work, consulting), in today’s dollars grown with inflation, counted only for the days between its start and end dates. Choose whether it is taxable: taxable income is added to the tax estimate (and to income for the IRA and Medicare limits); non-taxable income is left out of every tax figure. Either way it adds to available spending while you work and counts as outside income in the Monte Carlo simulation. In retirement, it, any pension and Social Security cover your living expenses first, so only the rest is withdrawn from your accounts (after their own tax when the amount is set after tax). Other retirement income (a pension or annuity), under Retirement accounts in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>, can start in a year you choose.</p>
         <p><b>Sick leave.</b> The sick bank grows by 10% of TFP flown, up to 1,600 TFP. The sick leave card shows what the bank is worth as sick pay at your rate, and as retiree medical: at retirement, 10 TFP buys one month of coverage until you or your spouse reach 65. The year table also shows <b>after-tax total compensation</b>: total compensation less that year’s federal and state income tax and any SWAPA disability premiums.</p>
         <h4>Federal income tax estimate</h4>
         <p>Takes one year’s income (pay, STI, LTI when it vests, excess income, and in retirement any withdrawals, RMDs, conversions, Social Security and pensions), subtracts pre-tax 401k money and the standard deduction, and runs what is left through that year’s IRS brackets. Long-term capital gains are taxed at their own 0/15/20% rates on top. It shows your bracket (the rate on your next dollar) and your effective rate (the average rate on everything), plus how much more income fits before the next bracket. Your state’s tax uses its own brackets and its rules for Social Security and retirement income. From 65, Medicare surcharges (IRMAA) are shown based on income two years earlier. Pick any year, working or retired.</p>
@@ -898,13 +1070,15 @@ tr.cur td{background:var(--now);font-weight:600}
         <p>Enter a date of disability to see what you would receive each year until retirement. <b>Loss of license</b> (company paid, CBA §4.D): after a 60-day wait it pays 50% of your monthly base earnings (MBE, the average of the 12 months before; TFP rate × 110 with under 2 years of service), raised 5% every 5 years, until 65. Taxable unless you chose the non-taxable election. The company keeps paying NEC and cash balance credits on your MBE.</p>
         <p><b>Sick bank use:</b> cover the 60-day wait and then top the benefit up to 100% of MBE until the bank runs out; spread it evenly so it lasts until retirement (optionally keeping enough for retiree medical); cover the wait only; or not use it. <b>SWAPA voluntary plans</b> (from the SWAPA disability guide, 2027 plan year): STD pays 50% of weekly pre-disability earnings ($250–$2,500 a week) from day 15 for 46 days; LTD A pays 10% ($1,000–$2,500 a month) and LTD B 10% for 4 months then 15% ($1,000–$6,300 a month), from day 61 to 65. They are tax-free, are not reduced by loss of license or sick leave, and get no company retirement money. Premiums ($0.647 per $100 of wages up to $140.19 a month for STD; $1.581 for LTD A and $1.991 for LTD B per $100 of wages, up to where the benefit tops out) come out of your after-tax pay. The section compares the three plans on your pay and shows income, sick bank and company money for each year on disability.</p>
         <h4>Retirement accounts and RMDs</h4>
-        <p><b>1. Balances:</b> the starting point, as of today (or the date you enter); the rest of this year counts only the months left. <b>2. Growth:</b> each account grows at its expected return every year; inflation is used to grow tax brackets, limits and future dollar amounts and to show values in today’s dollars. <b>3. Saving while you work:</b> each working year’s 401k, cash balance, LTI and non-qualified deferral amounts from the pay section go into the matching account, plus your IRA. <b>4. Social Security</b> starts at the age you choose; starting early lowers it and waiting raises it. <b>5. Spending in retirement</b> (set in the Spending section): if turned on, your yearly living expenses are covered first by Social Security, pensions and other income, then by RMDs once they start, and the rest is taken each year from the account that costs the least tax right now, weighing today’s tax rate against the rate the same money would pay later as an RMD; Roth money is used last because it is never taxed. <b>6. Roth conversions</b> (set on this card) move traditional money to Roth in low-tax years, paying tax now to avoid more tax later; the comparison table shows whether that leaves you better off. <b>7. Spouse:</b> adds your spouse’s Social Security, IRA and accounts, their own RMDs, and an optional survivor year when the household switches to single filing.</p>
+        <p><b>1. Balances:</b> the starting point, as of today (or the date you enter); the rest of this year counts only the months left. <b>2. Growth:</b> each account grows at its expected return every year; inflation is used to grow tax brackets, limits and future dollar amounts and to show values in today’s dollars. <b>3. Saving while you work:</b> each working year’s 401k, cash balance, LTI and non-qualified deferral amounts from <a class="secref" data-sec="out" href="#out"></a> go into the matching account, plus your IRA. <b>4. Social Security</b> starts at the age you choose; starting early lowers it and waiting raises it. <b>5. Spending in retirement</b> (set in step 2 of <a class="secref" data-sec="spendsec" href="#spendsec"></a>): if turned on, your yearly living expenses are covered first by Social Security, pensions and other income, then by RMDs once they start, and the rest is taken each year from the account that costs the least tax right now, weighing today’s tax rate against the rate the same money would pay later as an RMD; Roth money is used last because it is never taxed. <b>6. Roth conversions</b> (set on this card) move traditional money to Roth in low-tax years, paying tax now to avoid more tax later; the comparison table shows whether that leaves you better off. <b>7. Spouse:</b> adds your spouse’s Social Security, IRA and accounts, their own RMDs, and an optional survivor year when the household switches to single filing.</p>
         <p><b>RMDs</b> are the amounts the IRS requires you to take from traditional accounts each year from age 73 or 75: last year’s balance divided by a life-expectancy factor. They are taxed as income; what you do not spend is reinvested in the taxable account. The two tables show money going in and out of each account (with the tax on it) and the balance in each account at the end of every year.</p>
-        <p><b>Other accounts.</b> The non-qualified plan balance is the deferred pay already in the plan; future deferrals add to it and it pays out in the installments you choose. The <b>HSA</b> has its own balance and return (the market outlook shifts it too); it is left to grow for medical costs and is not used for living expenses. Money left over each working year after taxes, contributions and your desired spending is added to the <b>taxable account</b> (see Spending).</p>
-        <p><b>Loading balances from your tracker.</b> “Load from your balance tracker” (Inputs panel › Retirement accounts › Your balances today) fills in every balance from the SWA Account Balance Tracker spreadsheet: paste the History tab’s rows (or the Dashboard’s latest balances) or load a CSV download of the History tab. It uses the row with the latest date, sets “Balances as of”, matches columns by name (including ones labeled with your and your spouse’s names), and turns on the spouse and vacation home sections when those balances are above zero.</p>
+        <p><b>Other accounts.</b> The non-qualified plan balance is the deferred pay already in the plan; future deferrals add to it and it pays out in the installments you choose. The <b>HSA</b> has its own balance and return (the market outlook shifts it too); it is left to grow for medical costs and is not used for living expenses. Money left over each working year after taxes, contributions and your desired spending is added to the <b>taxable account</b> (see <a class="secref" data-sec="spendsec" href="#spendsec"></a>).</p>
+        <p><b>Loading balances from your tracker.</b> “Load from your balance tracker” (<a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a> › Retirement accounts › Your balances today) fills in every balance from the SWA Account Balance Tracker spreadsheet: paste the History tab’s rows (or the Dashboard’s latest balances) or load a CSV download of the History tab. It uses the row with the latest date, sets “Balances as of”, matches columns by name (including ones labeled with your and your spouse’s names), and turns on the spouse and vacation home sections when those balances are above zero.</p>
         <h4>Spending</h4>
-        <p><b>Available to spend</b> for each working year is your cash income (pay, sick leave, vacation cash-in, disability benefits, STI, excess income, per diem, spouse wages and other income) less your own contributions (401k, non-qualified deferral, HSA, IRA, spouse 401k and IRA), federal and state income tax, Social Security and Medicare tax (6.2% up to the wage base, $184,500 in 2026 and $192,300 in 2027; 1.45% on all wages plus 0.9% over $250,000 joint), and SWAPA disability premiums. LTI stock and company money never reach your paycheck, so they are not counted.</p>
-        <p>Enter a <b>desired spending</b> amount (today’s dollars, grown with inflation) to see the gap each year. If you are short, it suggests which contributions to cut first by comparing what each $1 of extra spending costs in future after-tax money: Roth and after-tax money costs $1 for $1; pre-tax money frees only what is left after tax but would have been taxed later at your retirement rate, so its cost is (1 − later rate) ÷ (1 − rate now); the non-qualified plan uses the rate in its payout years; the HSA is cut last. When your rate now is higher than in retirement, Roth contributions are cut first. Mortgage payments (principal, interest and extra principal from Net worth) come out of the available money first, and stop the month each loan is paid off; desired spending is everything else. If money is left over, it is invested in the taxable account in the projection (turn off “Invest what is left over” to stop that). The monthly table spreads the year by your pay, and the Sankey diagram at the bottom shows, to scale, where the money comes from and where it goes. Spending in retirement (the yearly withdrawal) is also set here.</p>
+        <p><b>Available to spend</b> for each working year is your cash income (pay, sick leave, vacation cash-in, disability benefits, STI, excess income, per diem, spouse wages and other income) less your own contributions (401k, non-qualified deferral, HSA, IRA, spouse 401k and IRA), federal and state income tax, Social Security and Medicare tax (6.2% up to the wage base, $184,500 in 2026 and $192,300 in 2027; 1.45% on all wages plus 0.9% over $250,000 joint), and SWAPA disability premiums. LTI stock and company money never reach your paycheck, so they are not counted. The year-by-year table continues through retirement to the “Project through age” you set, with Social Security, pensions, RMDs and withdrawals as cash income.</p>
+        <p>Enter a <b>desired spending</b> amount (today’s dollars, grown with inflation) to see the gap each year. If you are short, it suggests which contributions to cut first by comparing what each $1 of extra spending costs in future after-tax money: Roth and after-tax money costs $1 for $1; pre-tax money frees only what is left after tax but would have been taxed later at your retirement rate, so its cost is (1 − later rate) ÷ (1 − rate now); the non-qualified plan uses the rate in its payout years; the HSA is cut last. When your rate now is higher than in retirement, Roth contributions are cut first. Mortgage payments (principal, interest and extra principal, from Home, mortgage and other assets in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>) come out of the available money first, and stop the month each loan is paid off; desired spending is everything else. If money is left over, it is invested in the taxable account in the projection (turn off “Invest what is left over” to stop that). The monthly table spreads the year by your pay, and the Sankey diagram at the bottom shows, to scale, where the money comes from and where it goes. Spending in retirement (the yearly withdrawal) is also set here.</p>
+        <h4>Budget</h4>
+        <p>A monthly budget for this year, in today’s dollars. Step 1 fills in what the calculator already takes out of your cash income: income tax, Social Security and Medicare tax, the pre-tax self 401k, HSA contribution and other pre-tax deductions (the same lines and amounts as the tax estimate), other savings from pay, SWAPA disability premiums and mortgage payments. What is left is yours to budget across the categories in steps 2 to 10. Tick “In retirement” for each cost you expect to keep after you retire; those make up a retirement budget. Two buttons copy the budget into <a class="secref" data-sec="spendsec" href="#spendsec"></a>: one as desired spending while you work, one as after-tax living expenses in retirement. Nothing changes there until you press one.</p>
         <h4>Balances by year, and tax rates by year</h4>
         <p>The bar chart stacks every account’s year-end balance, so you can see how the mix shifts from pre-tax to Roth and taxable money. The tax rate chart, at the bottom of the tax estimate, shows your effective rate and marginal bracket each year; dips in the marginal bracket, usually between retirement and RMDs, are the cheapest years to convert to Roth or take larger withdrawals. The table under it lists every year’s income, federal and state tax, bracket room and Medicare surcharges.</p>
         <h4>Net worth</h4>
@@ -912,7 +1086,7 @@ tr.cur td{background:var(--now);font-weight:600}
         <h4>Saved scenarios and summary</h4>
         <p>Save the inputs under a name to compare plans side by side. “Create summary” makes a dated, printable report of everything, including a one-line history of your balances you can paste into a spreadsheet each time you update them. Each summary also carries all your inputs: drag a saved summary PDF onto the page (or use “Load from a summary file”) to pick up where you left off.</p>
         <h4>Inflation calculator</h4>
-        <p>Shows what an amount from any year since 1913 is worth in another year, using the government’s consumer price index (CPI-U). It looks back at actual inflation; the projections use the expected inflation you set under Retirement accounts in the Inputs panel.</p>
+        <p>Shows what an amount from any year since 1913 is worth in another year, using the government’s consumer price index (CPI-U). It looks back at actual inflation; the projections use the expected inflation you set under Retirement accounts in <a class="secref" data-sec="inputsPanel" href="#inputsPanel"></a>.</p>
         <h4>Saving and data protection</h4>
         <p>Your inputs stay in this browser on your device; nothing is sent to Claude, Anthropic or anyone else, and sharing the link doesn’t share your numbers. “Save inputs”, saved scenarios and the restore data inside a summary are encrypted with a passphrase you choose (AES-256-GCM, key from PBKDF2-SHA-256). The passphrase is never stored; the page asks for it when you open it and forgets it when you click “Lock” or close the page. If it’s forgotten, the saved data can’t be recovered. The printed numbers in a summary PDF are not encrypted, so add a PDF password if you share or store the file.</p>
         <h4>Balance tracker spreadsheet</h4>
@@ -920,10 +1094,18 @@ tr.cur td{background:var(--now);font-weight:600}
         <h4>Will my money last? (Monte Carlo simulation)</h4>
         <p>The projection above assumes the same return every year. Real markets go up and down, and a few bad years early in retirement can do lasting damage. This section replays your plan thousands of times. In each run, every year gets the stock return, bond return and inflation of a randomly picked actual year from 1928 to 2023, so each run is a different possible future. Your savings go in while you work; from retirement on, your yearly withdrawal comes out, grown with that run’s inflation. It then counts how many runs ran out of money and sorts the rest by how many years of spending were left at the end: large surplus, comfortable surplus or barely made it. The chart shows the range of balances year by year.</p>
         <h4>What it does not do</h4>
-        <p>Apart from the Monte Carlo section, it uses steady average returns, not ups and downs; it does not model itemized deductions, dividend taxes in the taxable account, or every state rule; Social Security and Medicare tax appear only in the Spending section. Contribution cuts suggested in Spending are not applied to the projection until you change the inputs. Use it to compare choices and spot opportunities, then confirm decisions with a tax or financial professional.</p>
+        <p>Apart from <a class="secref" data-sec="mcsec" href="#mcsec"></a>, it uses steady average returns, not ups and downs; it does not model itemized deductions, dividend taxes in the taxable account, or every state rule; Social Security and Medicare tax appear only in <a class="secref" data-sec="spendsec" href="#spendsec"></a> and <a class="secref" data-sec="budsec" href="#budsec"></a>. Contribution cuts suggested in <a class="secref" data-sec="spendsec" href="#spendsec"></a> are not applied to the projection until you change the inputs. Use it to compare choices and spot opportunities, then confirm decisions with a tax or financial professional.</p>
       </div>
       <h3 style="margin:18px 0 10px;font-size:1rem">Glossary</h3>
       <dl class="gloss" id="glosslist"></dl></div>
+  </details>
+
+  <details class="panel taxsec" id="versec">
+    <summary><span class="t">Version history</span><span class="s" id="versum"></span></summary>
+    <div class="sec-body">
+      <p class="explain" style="display:block;margin:0 0 12px">Each update to the calculator gets a new version number and a line here. Summaries, printed sections and saved inputs record the version that made them, so you can tell which rules and features a saved file used.</p>
+      <div class="vlist" id="verlist"></div>
+    </div>
   </details>
 </div>
 <div id="passwrap" hidden role="dialog" aria-modal="true" aria-labelledby="passTitle"><div class="passbox">
@@ -954,6 +1136,59 @@ tr.cur td{background:var(--now);font-weight:600}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* ---------- version tracker ----------
+   To release a change: add an entry at the top of CHANGELOG with the next version number and today's date.
+   APP_VERSION, the header line, the "what's new" notice and the history section all follow from it. */
+const CHANGELOG = [
+  {v: '4.7', date: '2026-12-10', title: 'Spouse section and spouse Roth conversions', items: [
+    'Spouse inputs moved out of the Inputs card into their own numbered section, Spouse (section 2), in five steps.',
+    'New Roth conversion option for your spouse: together with yours (as before), off, fill up to a tax bracket, or a set amount each year, with its own years, tax source and Medicare limit.',
+    'Spouse conversions show in the projection, the tax estimate and the summary report.']},
+  {v: '4.6', date: '2026-12-10', title: 'Budget matches the tax estimate', items: [
+    'The budget’s pre-tax deductions now use the same lines, names and amounts as the tax estimate: pre-tax self 401k, HSA contribution and other pre-tax deductions.',
+    'Other money saved from pay (Roth 401k, non-qualified deferral, IRAs, spouse) is shown on its own line.']},
+  {v: '4.5', date: '2026-12-10', title: 'Section numbers everywhere, full-length spending table and a budget', items: [
+    'Every section shows its number on its title bar and in the Jump to links, matching the side menu.',
+    'References to other sections now use their numbers, such as “section 6 (Spending)”, and stay correct when sections are added or moved. Several out-of-date references were fixed.',
+    'The Spending section’s year-by-year table now runs through retirement to the “Project through age” you set.',
+    'New Budget section (7): your monthly costs by category next to what the calculator already takes out of pay, with a retirement budget and buttons to use it in the Spending section.']},
+  {v: '4.4', date: '2026-12-10', title: 'Version tracker', items: [
+    'The version number and date of the last update now show under the title, with this history at the bottom of the page.',
+    'After an update, a notice at the top lists what changed until you dismiss it.',
+    'Summaries, printed sections, saved inputs and saved scenarios record the version that made them. Loading a summary from a different version says so.']},
+  {v: '4.3', date: '2026-12-10', title: 'Section numbers and printing', items: [
+    'The side menu numbers each section.',
+    'Every section has a Print section button that prints just that section, dated, for saving as a PDF.']},
+  {v: '4.2', date: '2026-12-03', title: 'New name and layout', items: [
+    'Renamed to Pilot Pay-Taxes-Spending-Balances-Net Worth Calculator.',
+    'The Inputs card moved from the side to the top of the page.',
+    'Federal tax rates by year, and the taxes-by-year table, moved to the bottom of the tax estimate.',
+    'Vacation during loss of license and vacation pay per week moved to the Disability card.',
+    '“Account balances by year” (was retirement account balances) now includes cash and savings, shows spouse traditional and Roth accounts separately, and combines your traditional 401k and IRA.',
+    'HSA removed from Other assets; its balance is entered under Retirement accounts.']},
+  {v: '4.1', date: '2026-11-23', dateTo: '2026-12-03', title: 'Disability, spending, net worth and more', items: [
+    'Loss of license and disability card, with sick bank use and SWAPA disability plans.',
+    'Spending card and Net worth, including home, mortgage and vacation home.',
+    'HSA account, inflation calculator and loading balances from a balance tracker.',
+    'Saved inputs protected with a passphrase; light and dark themes; side Sections menu.']},
+  {v: '4.0', date: '2026-11-22', title: 'Will my money last?', items: [
+    'Monte Carlo simulation: 5,000 or more retirements using random years of market history from 1928 to 2023, sorted into large surplus, comfortable, barely made it and ran out.',
+    'Stock and bond mix compared from 0% to 100% stocks in 5% steps.',
+    'Load your inputs back in by dragging a saved summary PDF or .html onto the page.']},
+  {v: '3.0', title: 'Retirement planning', items: [
+    'Retirement accounts year by year: 401k, IRAs, cash balance plan, LUV stock, non-qualified plan and taxable account, with RMDs, withdrawals and Roth conversions.',
+    'Spouse accounts, Social Security, state tax and Medicare surcharges (IRMAA).',
+    'Charts, summary report, saved scenarios, key takeaways and How it works.']},
+  {v: '2.0', title: 'Taxes', items: [
+    'Federal income tax estimate for any year: filing status, dependents, capital gains, Roth or traditional 401k, effective and marginal rates.',
+    'STI and LTI incentives.']},
+  {v: '1.0', title: 'Pay calculator', items: [
+    'A year of pay from TFP and pay rates, per diem, 401k, profit sharing and the cash balance plan.']}];
+const APP_VERSION = CHANGELOG[0].v, APP_DATE = CHANGELOG[0].date;
+const VERSION_SEEN_KEY = 'swa-comp-calc-seen-version';
+const verDate = (iso, opt) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', opt || {year: 'numeric', month: 'long', day: 'numeric'}); };
+const verCmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
+
 /* ======================================================================================
    DATA TABLES: what to update each year. All are plain constants; nothing else needs to change.
    - Pay rates by seat and year of service ........ CAPTAIN, FIRST_OFFICER (CBA §2), FIRST_YEAR / LAST_CONTRACT_YEAR
@@ -1638,7 +1873,7 @@ function renderNow() {
   if (inp.lol != null) {
     const ly = new Date(inp.lol).getUTCFullYear();
     if (year === ly) notes.push(['info', `Loss of license on ${fmtDate(inp.lol)}: pay from flying stops that day. Benefits start after the 60-day wait, on ${fmtDate(r.tl.waitEnd)}.`]);
-    else if (year > ly) notes.push(['info', `On loss of license since ${fmtDate(inp.lol)}: no flying pay or per diem this year. See the sick leave and loss of license card.`]);
+    else if (year > ly) notes.push(['info', `On loss of license since ${fmtDate(inp.lol)}: no flying pay or per diem this year. See ${secRef('lolsec')}.`]);
   }
 
   const co401 = r.nec.inPlan + r.ps.inPlan;
@@ -1753,7 +1988,7 @@ function renderNow() {
   if (bankRet != null) {
     const medMonths = Math.min(Math.floor(bankRet / MED_TFP_PER_MONTH), medAvail);
     const unused = Math.max(0, bankRet - medMonths * MED_TFP_PER_MONTH);
-    const spouseTxt = inp.spouseDob != null ? 'or your spouse' : 'or your spouse (no spouse date of birth is entered under Retirement accounts in the Inputs panel, so your spouse counts as your age)';
+    const spouseTxt = inp.spouseDob != null ? 'or your spouse' : `or your spouse (no spouse date of birth is entered in ${secRef('spsec')}, so your spouse counts as your age)`;
     worthHtml += row('Worth as sick pay at retirement', money(bankRet * rateRet), `${+bankRet.toFixed(2)} TFP × ${money(rateRet)}, if it were all used before ${retTxt}. Sick leave is not paid out in cash at retirement.`, 'sub');
     worthHtml += row('Retiree medical it buys', medAvail ? `${medMonths} month${medMonths === 1 ? '' : 's'}` : 'None',
       medAvail ? `10 TFP buys one month of coverage from retirement until you ${spouseTxt} reach Medicare age 65 (CBA §4.A): up to ${medAvail} months in all.${inp.medPremium ? ` At ${money0(inp.medPremium)} a month that is worth ${money0(medMonths * inp.medPremium)}, tax-free.` : ' Enter the retiree medical premium to put a dollar value on it.'}${unused >= 0.005 ? ` ${+unused.toFixed(2)} TFP can’t be used.` : ''}`
@@ -1768,7 +2003,7 @@ function renderNow() {
       ${row(`Sick bank, end of ${year}`, +(sk.end || 0).toFixed(2) + ' TFP', '', 'tot')}`}
     ${bankRet != null ? row('Sick bank at retirement', +bankRet.toFixed(2) + ' TFP', 'Projected at the retirement date.', 'sub') : ''}
     ${worthHtml}
-    ${inp.lol != null ? row('Loss of license', fmtDate(inp.lol), `Benefit in ${year}: ${money(r.lolBenefit)}; sick leave paid: ${money(r.sickPay)}. Details are in the Loss of license section.`, 'sub') : ''}</section>`;
+    ${inp.lol != null ? row('Loss of license', fmtDate(inp.lol), `Benefit in ${year}: ${money(r.lolBenefit)}; sick leave paid: ${money(r.sickPay)}. Details are in ${secRef('lolsec')}.`, 'sub') : ''}</section>`;
 
   h += `<section class="card"><div class="hd"><h3>IRS limits used for ${year}</h3><span class="tag ${r.lim.projected ? 'est' : 'set'}">${r.lim.projected ? 'Estimate' : (year === 2027 ? 'Announced' : 'Actual')}</span></div>
     <div class="lims">
@@ -1794,7 +2029,7 @@ function renderNow() {
   const foot = tr.length ? `<tfoot><tr><td>Total ${curYear}–${finalYear}</td><td></td><td>${money0(sum(x => x.salary))}</td><td>${money0(sum(x => x.otherPay))}</td><td>${money0(sum(x => x.sti))}</td><td>${money0(sum(x => x.lti))}</td><td>${money0(sum(x => x.perDiem))}</td><td>${money0(sum(x => x.self))}</td><td>${money0(sum(x => x.nec.inPlan))}</td><td>${money0(sum(x => x.ps.inPlan))}</td><td>${money0(sum(x => x.total401k))}</td><td>${money0(sum(x => x.mb))}</td><td>${money0(sum(x => x.excess))}</td><td class="big">${money0(sum(x => x.totalComp))}</td><td class="big" id="atTotal">…</td><td></td></tr></tfoot>` : '';
   h += `<section class="card wide"><div class="hd"><h3>Every year through retirement, ${firstYear}–${finalYear}</h3><button type="button" id="copy">Copy table</button></div>
     <div class="scroll"><table><thead><tr><th>Year</th><th>Age at year end</th><th>Total Salary</th><th>Other pay</th><th>Total STI</th><th>Total LTI</th><th>Per diem</th><th>Self 401k</th><th>Company 401k (NEC)</th><th>Profit sharing</th><th>Total 401k</th><th>MBCP</th><th>Excess income</th><th>Total compensation</th><th>After-tax total compensation</th><th>Self 401k % needed for the maximum</th></tr></thead><tbody>${body}</tbody>${foot}</table></div>
-    <p class="explain m-8-0">Salary includes sick leave paid from the sick bank. Other pay is vacation cash-in, paper bid vacation pay, the 2.5% no-contract payment and the loss of license benefit. Per diem is domestic, international and meal per diem. The total row adds up each column from ${curYear} (the current year) through the final year. The calculator stops at the retirement date, so no later years are shown. Click a year to see it in detail. Dollars are rounded in this table. “Est.” marks years that use estimated IRS limits or pay rates. After-tax total compensation is total compensation less that year’s federal, state and local income tax from the tax section. The tax is on everything taxed that year: LTI as it vests (not the year’s grant), and any other income or gains entered in the tax section. Plan money (401k, cash balance) is counted before tax, since it is taxed later. Payroll taxes (Social Security and Medicare) are not modeled.</p></section>`;
+    <p class="explain m-8-0">Salary includes sick leave paid from the sick bank. Other pay is vacation cash-in, paper bid vacation pay, the 2.5% no-contract payment and the loss of license benefit. Per diem is domestic, international and meal per diem. The total row adds up each column from ${curYear} (the current year) through the final year. The calculator stops at the retirement date, so no later years are shown. Click a year to see it in detail. Dollars are rounded in this table. “Est.” marks years that use estimated IRS limits or pay rates. After-tax total compensation is total compensation less that year’s federal, state and local income tax from ${secRef('taxsec')}. The tax is on everything taxed that year: LTI as it vests (not the year’s grant), and any other income or gains entered under Taxes in ${secRef('inputsPanel')}. Plan money (401k, cash balance) is counted before tax, since it is taxed later. Payroll taxes (Social Security and Medicare) are not modeled.</p></section>`;
 
   /* ----- monthly detail ----- */
   const NC = 15;
@@ -1888,6 +2123,8 @@ function renderNow() {
   renderNW();
   renderLol(rows, inp, as, finalYear, retTxt);
   renderSpend();
+  renderBudget();
+  renderSpouse();
   infUpdate();
 }
 
@@ -1915,7 +2152,10 @@ const ULT = [27.4,26.5,25.5,24.6,23.7,22.9,22.0,21.1,20.2,19.4,18.5,17.7,16.8,16
 const ultDivisor = age => ULT[Math.min(Math.max(age, 72), 120) - 72];
 const rmdStartAge = by => by >= 1960 ? 75 : (by >= 1951 ? 73 : 72);
 
-const PROJ_DEFAULTS = {pothstart:'', sdes:'', syear:'', phsa:'0', phsag:'6', infamt:'100000', infyr:'1990', infcmp:'2026', pasof:'', vhaddr:'', vhhome:'0', vhapp:'3', vmbal:'0', vmrate:'6.5', vmyrs:'30', vmpay:'0', vmextra:'0', nwaddr:'', nwhome:'0', nwapp:'3', mbal:'0', mrate:'6.5', myrs:'30', mpay:'0', mextra:'0', nwcash:'0', nwveh:'0', nwoth:'0', nwdebt:'0', pstart:String(new Date().getFullYear()), pt401:'0', pr401:'0', pluv:'0', pluvbas:'0', plr:'7', pnqpct:'100', pnqn:'5', pnqbal:'0', pssn:'4152', pssage:'67', pwd:'120000', pwdmode:'gross', pout:'exp', prcmode:'off', prcfill:'2', prcamt:'50000', prcfrom:'', prcto:'', prctax:'conv', psdob:'', pssp:'0', psage:'67', psurv:'', ptxb:'0', ptxbb:'0', pst401:'0', psr401:'0', pstira:'0', psrira:'0', psw:'0', ps401:'0', ps401t:'trad', psret:'', psiraamt:'7500', psiratype:'backdoor', pcb:'0', pcbr:'7', ptira:'0', pbasis:'0', prira:'0', papr:'7', pinf:'3', pira:'7500', piratype:'backdoor', pother:'0', pend:'95', mcsrc:'p5', mcspend:'120000', mcss:'extra', mctax:'', mcstock:'60', mcfee:'0', mcn:'5000', mclow:'5', mchigh:'20'};
+const BUD_IDS = ['bud_rent', 'bud_proptax', 'bud_homeins', 'bud_hoa', 'bud_util', 'bud_comm', 'bud_homemaint', 'bud_carpay', 'bud_fuel', 'bud_autoins', 'bud_carmaint', 'bud_commute', 'bud_groc', 'bud_dining', 'bud_hlthprem', 'bud_medoop', 'bud_rx', 'bud_lifeins', 'bud_othins', 'bud_childcare', 'bud_school', 'bud_kids', 'bud_c529', 'bud_pets', 'bud_clothes', 'bud_care', 'bud_fitness', 'bud_subs', 'bud_fun', 'bud_travel', 'bud_gifts', 'bud_charity', 'bud_debt', 'bud_save', 'bud_misc'];
+const BUD_RET_DEF = [['budr_rent', true], ['budr_proptax', true], ['budr_homeins', true], ['budr_hoa', true], ['budr_util', true], ['budr_comm', true], ['budr_homemaint', true], ['budr_carpay', true], ['budr_fuel', true], ['budr_autoins', true], ['budr_carmaint', true], ['budr_commute', false], ['budr_groc', true], ['budr_dining', true], ['budr_hlthprem', true], ['budr_medoop', true], ['budr_rx', true], ['budr_lifeins', true], ['budr_othins', true], ['budr_childcare', false], ['budr_school', false], ['budr_kids', false], ['budr_c529', false], ['budr_pets', true], ['budr_clothes', true], ['budr_care', true], ['budr_fitness', true], ['budr_subs', true], ['budr_fun', true], ['budr_travel', true], ['budr_gifts', true], ['budr_charity', true], ['budr_debt', true], ['budr_save', false], ['budr_misc', true]];
+const BUD_RET_IDS = BUD_RET_DEF.map(d => d[0]);
+const PROJ_DEFAULTS = {psrcmode:'with', psrcfill:'2', psrcamt:'0', psrcfrom:'', psrcto:'', psrctax:'conv', bud_rent:'0', bud_proptax:'0', bud_homeins:'0', bud_hoa:'0', bud_util:'0', bud_comm:'0', bud_homemaint:'0', bud_carpay:'0', bud_fuel:'0', bud_autoins:'0', bud_carmaint:'0', bud_commute:'0', bud_groc:'0', bud_dining:'0', bud_hlthprem:'0', bud_medoop:'0', bud_rx:'0', bud_lifeins:'0', bud_othins:'0', bud_childcare:'0', bud_school:'0', bud_kids:'0', bud_c529:'0', bud_pets:'0', bud_clothes:'0', bud_care:'0', bud_fitness:'0', bud_subs:'0', bud_fun:'0', bud_travel:'0', bud_gifts:'0', bud_charity:'0', bud_debt:'0', bud_save:'0', bud_misc:'0', pothstart:'', sdes:'', syear:'', phsa:'0', phsag:'6', infamt:'100000', infyr:'1990', infcmp:'2026', pasof:'', vhaddr:'', vhhome:'0', vhapp:'3', vmbal:'0', vmrate:'6.5', vmyrs:'30', vmpay:'0', vmextra:'0', nwaddr:'', nwhome:'0', nwapp:'3', mbal:'0', mrate:'6.5', myrs:'30', mpay:'0', mextra:'0', nwcash:'0', nwveh:'0', nwoth:'0', nwdebt:'0', pstart:String(new Date().getFullYear()), pt401:'0', pr401:'0', pluv:'0', pluvbas:'0', plr:'7', pnqpct:'100', pnqn:'5', pnqbal:'0', pssn:'4152', pssage:'67', pwd:'120000', pwdmode:'gross', pout:'exp', prcmode:'off', prcfill:'2', prcamt:'50000', prcfrom:'', prcto:'', prctax:'conv', psdob:'', pssp:'0', psage:'67', psurv:'', ptxb:'0', ptxbb:'0', pst401:'0', psr401:'0', pstira:'0', psrira:'0', psw:'0', ps401:'0', ps401t:'trad', psret:'', psiraamt:'7500', psiratype:'backdoor', pcb:'0', pcbr:'7', ptira:'0', pbasis:'0', prira:'0', papr:'7', pinf:'3', pira:'7500', piratype:'backdoor', pother:'0', pend:'95', mcsrc:'p5', mcspend:'120000', mcss:'extra', mctax:'', mcstock:'60', mcfee:'0', mcn:'5000', mclow:'5', mchigh:'20'};
 const PROJ_IDS = Object.keys(PROJ_DEFAULTS);
 
 // Social Security: default monthly benefit at full retirement age (2026 maximum), claim-age adjustment, and the taxable part.
@@ -2139,6 +2379,14 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
   const spRmdAge = rmdStartAge(spBY);
   const survIn = parseInt($('psurv').value, 10), survY = fs === 'mfj' && !isNaN(survIn) ? survIn : null;
   if (!dry) $('psret').placeholder = String(finalYear);
+  // Spouse Roth conversions: together with yours (your settings, after your accounts), off, or on their own settings.
+  const spRcMode = opt.noConv || !spAcct ? 'off' : $('psrcmode').value, spWith = spRcMode === 'with';
+  const spRcFillIdx = Math.min(4, Math.max(1, +$('psrcfill').value || 2)), spRcAmt0 = numVal('psrcamt', 0, 1e9);
+  const spRcPayConv = $('psrctax').value !== 'outside', spRcIrmaa = $('psrcirmaa').checked;
+  const spRcFromIn = parseInt($('psrcfrom').value, 10), spRcToIn = parseInt($('psrcto').value, 10);
+  const spRcFrom = Math.max(finalYear + 1, isNaN(spRcFromIn) ? Math.max(finalYear, spRetY) + 1 : spRcFromIn), spRcTo = isNaN(spRcToIn) ? spBY + spRmdAge - 1 : spRcToIn;
+  if (!dry) { $('psrcfrom').placeholder = String(Math.max(finalYear, spRetY) + 1); $('psrcto').placeholder = String(spBY + spRmdAge - 1); }
+  let totSpRc = 0, totSpRcTax = 0;
   // Taxable investment account: starting balance and cost basis; reinvested RMD money is added to it.
   let txb = numVal('ptxb', 0, 1e10), txbBasis = Math.min(numVal('ptxbb', 0, 1e10), numVal('ptxb', 0, 1e10));
   const ssFor = (y, age, hh) => {
@@ -2384,10 +2632,10 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
     }
     // Roth conversions (retired years in the chosen window): traditional 401k first, then traditional IRA (pro-rata on basis).
     // "Fill" converts up to the top of the chosen bracket, optionally staying under the first Medicare surcharge level.
-    let rc = 0, rcTaxable = 0, rcTax = 0;
+    let rc = 0, rcTaxable = 0, rcTax = 0, rcSp = 0, rcSpTax = 0;
     if (rcMode !== 'off' && y > finalYear && y >= rcFrom && y <= rcTo) {
       const base = otherRetY + nqDist + ltiInc + spInc + wdOrd + rmdTaxable, g0 = wdGain;
-      const a401 = t401 / G, aIra = tira / G, aS401 = st401 / G, aSIra = stira / G;
+      const a401 = t401 / G, aIra = tira / G, aS401 = spWith ? st401 / G : 0, aSIra = spWith ? stira / G : 0;
       const pre = aIra > 0 ? 1 - Math.min(1, basis / aIra) : 1;
       const preS = aSIra > 0 ? 1 - Math.min(1, sbasis / aSIra) : 1;
       const maxTaxable = a401 + aIra * pre + aS401 + aSIra * preS;
@@ -2416,6 +2664,33 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
         st401 = Math.max(0, st401 - al.gs401 * G); sbasis = Math.max(0, sbasis - al.gsIra * (1 - preS)); stira = Math.max(0, stira - al.gsIra * G);
         rira += mine * keep * G; srira += theirs * keep * G;
         totRc += rc; totRcTax += rcTax;
+        if (theirs > 0.5) { const shareT = (al.gs401 + al.gsIra * preS) / Math.max(1, rcTaxable); rcSp = theirs; rcSpTax = rcTax * shareT; totSpRc += rcSp; totSpRcTax += rcSpTax; }
+      }
+    }
+    // Spouse conversions on their own settings, after yours: from the spouse 401k first, then the spouse IRA (pro-rata on basis).
+    if ((spRcMode === 'fill' || spRcMode === 'amount') && y >= spRcFrom && y <= spRcTo && !(survY != null && y > survY)) {
+      const base = otherRetY + nqDist + ltiInc + spInc + wdOrd + rmdTaxable + rcTaxable, g0 = wdGain;
+      const aS401 = st401 / G, aSIra = stira / G, preS = aSIra > 0 ? 1 - Math.min(1, sbasis / aSIra) : 1;
+      let gs401 = 0, gsIra = 0;
+      if (spRcMode === 'amount') {
+        let A = Math.min(spRcAmt0 * Math.pow(1 + inflR, y - start), aS401 + aSIra);
+        gs401 = Math.min(aS401, A); A -= gs401; gsIra = Math.min(aSIra, A);
+      } else {
+        const top = topsY[spRcFillIdx], hh2 = household(inp, y + 2), irmaaLine = spRcIrmaa && hh2.n65 ? irmaaThresholds(y + 2, hh2.fs, infl)[0] : Infinity;
+        const okAt = t => { const o = base + t, ssT = ssTaxable(ss, o + g0, fsY); return o + ssT - dedY <= top && o + ssT + g0 <= irmaaLine; };
+        const maxT = aS401 + aSIra * preS; let T = 0;
+        if (okAt(maxT)) T = maxT;
+        else if (okAt(0)) { let lo = 0, hi = maxT; for (let k = 0; k < 40; k++) { const mm = (lo + hi) / 2; if (okAt(mm)) lo = mm; else hi = mm; } T = lo; }
+        gs401 = Math.min(aS401, T); gsIra = preS > 0 ? Math.min(aSIra, (T - gs401) / preS) : 0;
+      }
+      const amt = gs401 + gsIra;
+      if (amt > 0.5) {
+        const taxable = gs401 + gsIra * preS, tx = taxOf(base + taxable, g0) - taxOf(base, g0);
+        const keep = spRcPayConv ? Math.max(0, 1 - tx / amt) : 1;
+        st401 = Math.max(0, st401 - gs401 * G); sbasis = Math.max(0, sbasis - gsIra * (1 - preS)); stira = Math.max(0, stira - gsIra * G); sbasis = Math.min(sbasis, stira);
+        srira += amt * keep * G;
+        rc += amt; rcTaxable += taxable; rcTax += tx; rcSp += amt; rcSpTax += tx;
+        totRc += amt; totRcTax += tx; totSpRc += amt; totSpRcTax += tx;
       }
     }
     let rmdTax = 0, rmdRate = 0, bracket = null, other = 0;
@@ -2437,7 +2712,7 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
     hsa = Math.max(0, hsa * Gh + hsaAdd * Hh);
     const total = t401 + r401 + tira + rira + cb + luv + luvUnvested + nq + txb + st401 + sr401 + stira + srira + hsa;
     out.push({y, age, working, txbIn, hsa, hsaAdd, iraScale, iraT, iraR, spIraT, spIraR, tAdd, rAdd, ira: iraT + iraR, iraNote, convTaxable, t401, r401, tira, rira, cb, cbAdd, rolled, luv, luvAdd, luvVest, luvUnvested, luvGain: Math.max(0, luv - luvBasis), txb, txbBasis, rmdNet, st401, sr401, stira, srira, rmdSp, spWages, spTradK, spK, spIraAmt, spIraNote, iraHH: iraT + iraR + (spAcct ? spIraT + spIraR : 0), rc, rcTaxable, rcTax, fs: fsY, married: hh.married, wd, wdNeed, wdShort, wdTax, wdOrd, wdGain, ss, nq, nqAdd, nqDist, rmdTaxable, otherRet: pensY, oInc: oIncY, oIncTax: oIncTaxY, wdOutside, total,
-      real: total / Math.pow(1 + inflR, y - start + 1), rmd, rmdTax, rmdRate, bracket, other});
+      real: total / Math.pow(1 + inflR, y - start + 1), rmd, rmdTax, rmdRate, bracket, other, rcSp, rcSpTax});
   }
 
   const retRow = out.find(o => o.y === finalYear) || null;
@@ -2455,6 +2730,8 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
   if (overRoth) notes.push(['warn', `Income is over the Roth IRA limit in ${overRoth} working year${overRoth > 1 ? 's' : ''}, so nothing goes into the Roth IRA then. Choose “Roth conversion (backdoor)” to get the money into a Roth.`]);
   if (reducedRoth) notes.push(['warn', `The Roth IRA contribution is reduced by the income phase-out in ${reducedRoth} year${reducedRoth > 1 ? 's' : ''}.`]);
   if (wdShortYears) notes.push(['warn', `The retirement accounts run short of the living-expense withdrawal in ${wdShortYears} year${wdShortYears > 1 ? 's' : ''}.`]);
+  if ((spRcMode === 'fill' || spRcMode === 'amount') && totSpRc === 0) notes.push(['warn', `No spouse Roth conversions happen from ${spRcFrom} to ${spRcTo}: income already fills the chosen bracket or Medicare level, or there is no spouse traditional money to convert. Change them in ${secRef('spsec')}.`]);
+  if ((spRcMode === 'fill' || spRcMode === 'amount') && !spRcPayConv) notes.push(['info', 'Spouse Roth conversion tax is paid from outside savings, which this projection does not track.']);
   if (rcMode !== 'off' && !rcPayConv) notes.push(['info', 'Roth conversion tax is paid from outside savings, which this projection does not track, so the accounts look larger than if the tax came out of them.']);
   if (rcMode !== 'off' && totRc === 0) notes.push(['warn', `No Roth conversions happen from ${rcFrom} to ${rcTo}: income already fills the chosen bracket or Medicare level, or there is no traditional money to convert.`]);
   if (capped) notes.push(['info', `The IRA contribution is held to the IRS limit in ${capped} year${capped > 1 ? 's' : ''}.`]);
@@ -2517,23 +2794,23 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
 
   h += `<section class="card wide"><h3>How the projection works</h3><div class="explain"><ul>
     <li><b>Starting point:</b> the balances you enter are as of ${asOfTxt()}. In ${start} only the rest of the year counts: balances grow for the part of the year left, and only pay from ${firstFut < 12 ? MONTHS[firstFut] : 'next January'} on adds 401k, cash balance and non-qualified money (IRA contributions are cut to the months left). LTI vesting and the non-qualified installment for ${start} are taken to be in the balances already. After that, each year the account grows by the expected return; that year’s contributions and RMDs are counted at mid-year.</li>
-    <li><b>401k contributions:</b> each working year’s amounts from the calculator above. Your regular deferral goes to ${rothReg ? 'Roth' : 'traditional'} (set under Taxes in the Inputs panel), the catch-up goes to ${cuRoth ? 'Roth from 2026' : 'traditional'}, and company NEC and profit sharing go to traditional. </li>
+    <li><b>401k contributions:</b> each working year’s amounts from the calculator above. Your regular deferral goes to ${rothReg ? 'Roth' : 'traditional'} (set under Taxes in ${secRef('inputsPanel')}), the catch-up goes to ${cuRoth ? 'Roth from 2026' : 'traditional'}, and company NEC and profit sharing go to traditional. </li>
     <li><b>Cash balance plan:</b> each working year’s MBCBP credit from the calculator above is added, and the balance grows at the cash balance plan return. At the end of the retirement year (${finalYear}) the whole balance rolls into the traditional 401k, where it grows at the expected return and counts toward RMDs. A rollover is not taxed.</li>
-    <li><b>IRA:</b> contributions stop after the retirement year, when there are no more wages. Roth IRA eligibility and traditional IRA deductibility use the IRS income ranges for each year (2024–2027 actual, later years grown with inflation), based on the income from the calculator plus the other income and gains in the tax section. A backdoor Roth is a nondeductible traditional IRA contribution converted the same year; if the traditional IRA holds pre-tax money, the pro-rata rule makes part of each conversion taxable.</li>
-    <li><b>Non-qualified plan:</b> ${Object.keys(NQ_OVR).length ? 'the deferral is elected year by year (see “Election by year”); years not changed use the default of ' + (nqOn ? pctTxt(nqPct) : 'no deferral') : (nqOn ? `${pctTxt(nqPct)} of each working year’s excess income is deferred` : 'deferral is off, so nothing new is deferred')}. Deferrals are not taxed when made and grow tax free at the expected return (the same as the 401k). Starting the year after retirement (${finalYear + 1}) the balance is paid in ${nqN} equal yearly installment${nqN > 1 ? 's' : ''}, each taxed as ordinary income; the unpaid balance keeps growing. Distributions show in the tax section for those years.</li>
-    <li><b>LUV stock (LTI):</b> each working year’s LTI from the calculator above is granted as Southwest Airlines (LUV) shares that vest 3 years later. Unvested shares grow at the expected LUV return and are not income yet. When they vest, their value is taxable income (shown in the tax section for that year and used for the Roth IRA income test) and becomes their cost basis, so the gain shown is only growth after vesting. Grants still unvested at retirement are assumed to keep vesting on schedule. Only grants made in ${start} or later are counted here; enter shares from earlier grants in the vested LUV balance once they have vested. The total includes both vested and unvested shares. Selling is not modeled; long-term gains would be taxed at the capital gains rates. Stock has no RMDs.</li>
+    <li><b>IRA:</b> contributions stop after the retirement year, when there are no more wages. Roth IRA eligibility and traditional IRA deductibility use the IRS income ranges for each year (2024–2027 actual, later years grown with inflation), based on the income from the calculator plus the other income and gains entered under Taxes in ${secRef('inputsPanel')}. A backdoor Roth is a nondeductible traditional IRA contribution converted the same year; if the traditional IRA holds pre-tax money, the pro-rata rule makes part of each conversion taxable.</li>
+    <li><b>Non-qualified plan:</b> ${Object.keys(NQ_OVR).length ? 'the deferral is elected year by year (see “Election by year”); years not changed use the default of ' + (nqOn ? pctTxt(nqPct) : 'no deferral') : (nqOn ? `${pctTxt(nqPct)} of each working year’s excess income is deferred` : 'deferral is off, so nothing new is deferred')}. Deferrals are not taxed when made and grow tax free at the expected return (the same as the 401k). Starting the year after retirement (${finalYear + 1}) the balance is paid in ${nqN} equal yearly installment${nqN > 1 ? 's' : ''}, each taxed as ordinary income; the unpaid balance keeps growing. Distributions show in ${secRef('taxsec')} for those years.</li>
+    <li><b>LUV stock (LTI):</b> each working year’s LTI from the calculator above is granted as Southwest Airlines (LUV) shares that vest 3 years later. Unvested shares grow at the expected LUV return and are not income yet. When they vest, their value is taxable income (shown in ${secRef('taxsec')} for that year and used for the Roth IRA income test) and becomes their cost basis, so the gain shown is only growth after vesting. Grants still unvested at retirement are assumed to keep vesting on schedule. Only grants made in ${start} or later are counted here; enter shares from earlier grants in the vested LUV balance once they have vested. The total includes both vested and unvested shares. Selling is not modeled; long-term gains would be taxed at the capital gains rates. Stock has no RMDs.</li>
     <li><b>RMDs:</b> required from the traditional 401k and traditional IRA starting at age ${rmdAge} (born ${birthYear}), using the prior year-end balance divided by the IRS Uniform Lifetime Table factor. Roth 401k and Roth IRA have no RMDs for the owner. RMDs are taken out and not reinvested here.</li>
-    <li><b>Social Security:</b> ${money0(ssMo)} a month at full retirement age (${Math.floor(fraMonths(birthYear) / 12)}${fraMonths(birthYear) % 12 ? ' and ' + (fraMonths(birthYear) % 12) + ' months' : ''}) in today’s dollars, started at age ${ssAge}: ${pctTxt(ssFactor)} of the full amount (reduced before full retirement age, 8% a year more after it, up to 70). It begins the year you reach ${ssAge}, not before retirement, and grows with inflation. Up to 85% of it is taxable depending on your other income; that is counted in the tax on RMDs and in the tax section.</li>
+    <li><b>Social Security:</b> ${money0(ssMo)} a month at full retirement age (${Math.floor(fraMonths(birthYear) / 12)}${fraMonths(birthYear) % 12 ? ' and ' + (fraMonths(birthYear) % 12) + ' months' : ''}) in today’s dollars, started at age ${ssAge}: ${pctTxt(ssFactor)} of the full amount (reduced before full retirement age, 8% a year more after it, up to 70). It begins the year you reach ${ssAge}, not before retirement, and grows with inflation. Up to 85% of it is taxable depending on your other income; that is counted in the tax on RMDs and in ${secRef('taxsec')}.</li>
     <li><b>Living-expense withdrawals:</b> ${wdOn ? `${money0(wdAmt0)} a year in today’s dollars (grown with inflation, ${wdNet ? 'after tax, so the withdrawal is grossed up for the tax it causes' : 'before tax'}) from ${finalYear + 1}. Once RMDs start at ${rmdAge}, the RMD pays for living expenses first and only a shortfall is withdrawn; any RMD money left over is reinvested.` : 'off.'} Each year the withdrawal is taken in slices, each from the source with the lowest tax cost. Traditional 401k or IRA money costs today’s ordinary tax rate minus the rate its RMD would pay later (estimated from the remaining traditional balance grown to age ${rmdAge}, plus Social Security and other income then), so it is used while today’s bracket is no higher than the projected RMD bracket; the IRA’s after-tax basis comes out tax free. LUV shares cost the capital gains rate on the gain above their basis. Roth money comes last because it is never taxed and keeps growing tax free. Withdrawals are taken at the start of the year; the tax shown is the extra federal tax they add that year. The non-qualified payout and Social Security are counted first as other income.</li>
-    <li><b>Roth conversions:</b> ${rcMode === 'off' ? 'off.' : (rcMode === 'fill' ? 'each year from ' + rcFrom + ' through ' + rcTo + ', traditional money is converted up to the top of the ' + [0, 12, 22, 24, 32][rcFillIdx] + '% bracket' + (rcIrmaa ? ', staying under the first Medicare surcharge level from age 63' : '') : money0(rcAmt0) + ' a year (today’s dollars) is converted from ' + rcFrom + ' through ' + rcTo) + '. The traditional 401k is converted first, then the traditional IRA; the converted amount is taxed as ordinary income in that year, on top of withdrawals and RMDs. ' + (rcPayConv ? 'The tax is taken out of the converted money, so less reaches the Roth IRA.' : 'The tax is paid from outside savings, which is not tracked here.')}</li>
+    <li><b>Roth conversions:</b> ${rcMode === 'off' ? 'off.' : (rcMode === 'fill' ? 'each year from ' + rcFrom + ' through ' + rcTo + ', traditional money is converted up to the top of the ' + [0, 12, 22, 24, 32][rcFillIdx] + '% bracket' + (rcIrmaa ? ', staying under the first Medicare surcharge level from age 63' : '') : money0(rcAmt0) + ' a year (today’s dollars) is converted from ' + rcFrom + ' through ' + rcTo) + '. The traditional 401k is converted first, then the traditional IRA; the converted amount is taxed as ordinary income in that year, on top of withdrawals and RMDs. ' + (rcPayConv ? 'The tax is taken out of the converted money, so less reaches the Roth IRA.' : 'The tax is paid from outside savings, which is not tracked here.')} ${spAcct ? (spRcMode === 'with' ? (rcMode === 'off' ? '' : 'Your spouse’s traditional 401k and IRA are converted with yours, after your accounts. ') : spRcMode === 'off' ? 'Your spouse’s accounts are not converted. ' : `Your spouse’s traditional money is converted on its own settings (${secRef('spsec')}), ${spRcMode === 'fill' ? 'up to the top of the ' + [0, 12, 22, 24, 32][spRcFillIdx] + '% bracket' : money0(spRcAmt0) + ' a year in today’s dollars'}, ${spRcFrom} through ${spRcTo}, after your own conversion that year${totSpRc ? `: ${money0(totSpRc)} in all, ${money0(totSpRcTax)} federal tax` : ''}. `) : ''}</li>
     <li><b>Spouse and survivor:</b> ${fs === 'mfj' ? 'married filing jointly' + (parseInt($('psurv').value, 10) ? '; after ' + parseInt($('psurv').value, 10) + ' you file Single as the survivor and keep the larger Social Security benefit; your spouse’s accounts are assumed to be part of the balances entered' : '') + '. Your spouse’s own Social Security plus a spousal top-up to half of yours is included, and the extra 65+ standard deduction counts each of you.' : 'filing Single.'}</li>
     <li><b>Market outlook:</b> ${({exp: 'returns as entered', low: 'every expected return lowered by 2 points', high: 'every expected return raised by 2 points'})[$('pout').value]}.</li>
     <li><b>Taxable investments:</b> starts with the balance and cost basis you enter and grows at the expected return (yearly tax on dividends is not modeled). It can pay living expenses, taxed at capital gains rates on the gain part. RMD money left after federal and state tax${wdOn ? ' and after living expenses' : ''} is reinvested here and added to its basis.</li>
-    <li><b>Spouse accounts:</b> ${spAcct ? `your spouse’s 401k and IRAs start from the balances entered${spK0 ? `; ${money0(spK0)} a year (today’s dollars) goes into the ${spKRoth ? 'Roth' : 'traditional'} 401k through ${spRetY}` : ''}${spWage0 ? `; spouse wages of ${money0(spWage0)} a year are taxable through ${spRetY}` : ''}. Spouse RMDs start at age ${spRmdAge} (born ${spBY}) using the spouse’s age and are added to household income. Withdrawals and Roth conversions can use spouse money too. ${survY != null ? 'After ' + survY + ' the spouse accounts roll into yours.' : ''}` : 'not entered (turn them on in the spouse section).'}</li>
+    <li><b>Spouse accounts:</b> ${spAcct ? `your spouse’s 401k and IRAs start from the balances entered${spK0 ? `; ${money0(spK0)} a year (today’s dollars) goes into the ${spKRoth ? 'Roth' : 'traditional'} 401k through ${spRetY}` : ''}${spWage0 ? `; spouse wages of ${money0(spWage0)} a year are taxable through ${spRetY}` : ''}. Spouse RMDs start at age ${spRmdAge} (born ${spBY}) using the spouse’s age and are added to household income. Withdrawals and Roth conversions can use spouse money too. ${survY != null ? 'After ' + survY + ' the spouse accounts roll into yours.' : ''}` : `not entered (turn them on in ${secRef('spsec')}).`}</li>
     <li><b>Tax on RMDs:</b> the extra federal income tax the RMD adds on top of your other taxable retirement income (grown with inflation), using the ${fs === 'mfj' ? 'married filing jointly' : 'single'} standard deduction plus the age 65+ additional deduction for you. RMD effective tax rate = that tax ÷ the RMD. Brackets after 2027 grow with the inflation rate. State tax is not included.</li>
     <li>“Today’s dollars” divides each year-end balance by inflation since ${asOfTxt()}.</li>
   </ul></div></section>`;
-  if (LAST) LAST.projMeta = {start, endYear, endAge, apr, infl, lr, cbr, rmdAge, retRow, firstRmd, last, totRmd, totTax, iraType, iraMax, nqOn, nqPct, nqN, rcMode, rcFrom, rcTo, totRc, totRcTax, rcPayConv};
+  if (LAST) LAST.projMeta = {start, endYear, endAge, apr, infl, lr, cbr, rmdAge, retRow, firstRmd, last, totRmd, totTax, iraType, iraMax, nqOn, nqPct, nqN, rcMode, rcFrom, rcTo, totRc, totRcTax, rcPayConv, spRcMode, spRcFrom, spRcTo, totSpRc, totSpRcTax, spRcPayConv};
   $('projout').innerHTML = h;
   return out;
 }
@@ -2617,7 +2894,7 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
   const fsTxt = fs === 'mfj' ? 'Married filing jointly' : (hh.survivor ? 'Single (survivor)' : 'Single');
 
   // Called for one year only (the tax rate chart): return the figures without changing the page.
-  if (forceYear != null) return {year, eff, effTi, rate: cur.rate, tax, ti, agi, room, state: stTax, fs, n65: hh.n65, rc: rcInc, gross, pdFree: pdTaxable ? 0 : (r.perDiem || 0)};
+  if (forceYear != null) return {year, eff, effTi, rate: cur.rate, tax, ti, agi, room, state: stTax, fs, n65: hh.n65, rc: rcInc, gross, pdFree: pdTaxable ? 0 : (r.perDiem || 0), pre401k, hsaC, otherPre};
   // Medicare surcharge (IRMAA) this year, based on income two years earlier.
   const lbY = irmaaLookback(year, finalYear);
   const magi2 = hh.n65 ? (lbY === year ? agi : (renderTax(r0, year0, inp, as, finalYear, proj, firstYear, lbY) || {}).agi) : null;
@@ -2628,7 +2905,7 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
   const notes = [];
   if (T.projected) notes.push(['info', `Tax brackets, standard deduction and child tax credit for ${year} are estimates, grown ${g}% a year from the 2027 IRS figures.`]);
   if (retTxt) notes.push(['info', `${year} is the final year, so income counts only through ${retTxt}.`]);
-  if (retired) notes.push(['info', `Retired in ${year}: no pay. Income is non-qualified plan distributions, LTI still vesting, withdrawals, Roth conversions, RMDs, Social Security and other retirement income from the retirement accounts section, plus any other income and gains entered here.`]);
+  if (retired) notes.push(['info', `Retired in ${year}: no pay. Income is non-qualified plan distributions, LTI still vesting, withdrawals, Roth conversions, RMDs, Social Security and other retirement income from ${secRef('projsec')}, plus any other income and gains entered under Taxes in ${secRef('inputsPanel')}.`]);
   if (phase > 0 && creditFull > 0) notes.push(['warn', `Income is over the ${fs === 'mfj' ? '$400,000' : '$200,000'} limit, so dependent credits are cut by ${money0(Math.min(phase, creditFull))}.`]);
   if (notes.length) h += '<div class="notes">' + notes.map(([k, t]) => `<div class="note ${k}">${esc(t)}</div>`).join('') + '</div>';
 
@@ -2650,14 +2927,14 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
     ${row('Excess income', money(r.excess), 'Company contributions paid out as income are taxable.', 'sub')}
     ${nqDefer ? row('Less deferred to non-qualified plan', '−' + money(nqDefer), `${pctTxt(nqPct)} of excess income; not taxed until it is paid out.`, 'sub') : ''}
     ${nqDist ? row('Non-qualified plan distribution', money(nqDist), 'Yearly installment after retirement; taxable when paid.', 'sub') : ''}
-    ${spW ? row('Spouse wages', money(spW), 'From the spouse section.', 'sub') : ''}
+    ${spW ? row('Spouse wages', money(spW), `Entered in ${secRef('spsec')}.`, 'sub') : ''}
     ${spTK ? row('Less spouse pre-tax 401k', '\u2212' + money(spTK), '', 'sub') : ''}
     ${rmdInc ? row('Taxable RMDs', money(rmdInc), pr && pr.rmdSp > 0.5 ? `Yours and your spouse\u2019s (${money0(pr.rmdSp)} spouse), from the retirement accounts projection.` : 'From the retirement accounts projection.', 'sub') : ''}
-    ${wdOrdInc ? row('Living-expense withdrawals (taxable part)', money(wdOrdInc), 'Traditional 401k and IRA money withdrawn this year, from the retirement accounts section.', 'sub') : ''}
+    ${wdOrdInc ? row('Living-expense withdrawals (taxable part)', money(wdOrdInc), `Traditional 401k and IRA money withdrawn this year, from ${secRef('projsec')}.`, 'sub') : ''}
     ${wdGainInc ? row('Gain on LUV shares sold for expenses', money(wdGainInc), 'Included in long-term capital gains.', 'sub') : ''}
-    ${retInc ? row('Other retirement income', money(retInc), `From the retirement accounts section, grown with inflation${$('pothstart').value ? ', from ' + esc($('pothstart').value) : ''}.`, 'sub') : ''}
+    ${retInc ? row('Other retirement income', money(retInc), `Entered under Retirement accounts in ${secRef('inputsPanel')}, grown with inflation${$('pothstart').value ? ', from ' + esc($('pothstart').value) : ''}.`, 'sub') : ''}
     ${convInc ? row('Taxable part of backdoor Roth conversion', money(convInc), 'Pro-rata rule on pre-tax traditional IRA money.', 'sub') : ''}
-    ${rcInc ? row('Roth conversion', money(rcInc), 'Traditional money converted to Roth this year, from the retirement accounts section; taxed as ordinary income.', 'sub') : ''}
+    ${rcInc ? row('Roth conversion', money(rcInc), `Traditional money converted to Roth this year, from ${secRef('projsec')}; taxed as ordinary income.`, 'sub') : ''}
     ${pdTaxable ? row('Per diem', money(r.perDiem), 'Domestic, international and meal per diem.', 'sub') : ''}
     ${oIncT ? row('Other income', money(oIncT), 'From the Other income inputs, for the months it is paid this year, grown with inflation.', 'sub') : ''}
     ${oIncNT > 0.5 ? row('Other income (non-taxable)', money(oIncNT) + ' not taxed', 'From the Other income inputs; left out of taxable income.', 'sub') : ''}
@@ -2708,8 +2985,8 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
 
   h += `<section class="card wide"><h3>What this estimate covers</h3><div class="explain"><ul>
     <li>Non-qualified deferral: the chosen percent of excess income is left out of taxable income while working, then taxed as ordinary income when the installments are paid after retirement.</li>
-    <li>Pick any tax year, working or retired. Other income, deductions and capital gains (under Taxes in the Inputs panel) apply to whichever year is shown.</li>
-    <li>STI is taxed as wages in the year it is paid. LTI is not income when granted; it is taxed when it vests 3 years later, at the expected value of the LUV shares then (set the LUV return under Retirement accounts in the Inputs panel).</li>
+    <li>Pick any tax year, working or retired. Other income, deductions and capital gains (under Taxes in ${secRef('inputsPanel')}) apply to whichever year is shown.</li>
+    <li>STI is taxed as wages in the year it is paid. LTI is not income when granted; it is taxed when it vests 3 years later, at the expected value of the LUV shares then (set the LUV return under Retirement accounts in ${secRef('inputsPanel')}).</li>
     <li>Self 401k: Traditional deferrals lower taxable income now; Roth deferrals do not. The catch-up setting is separate.</li>
     <li>Capital gains are net gains for the year; losses are not modeled. Long-term gains (and qualified dividends) are stacked on top of ordinary income for the 0/15/20% rates. The 3.8% net investment income tax uses income over $250,000 joint or $200,000 single; those limits are not indexed.</li>
     <li>The bracket and room to the next bracket are measured on ordinary taxable income, which includes short-term gains but not long-term gains.</li>
@@ -2763,11 +3040,12 @@ yearSel.addEventListener('change', render);
 const TAX_IDS = ['thsa','thsastop','tfs','tkids','tdep','toth','tpre','t401','tst','tlt','tstate','tlocal'];
 const setTax = () => { TAX_IDS.forEach(id => $(id).value = TAX_DEFAULTS[id]); $('tpd').checked = false; $('troth').checked = true; $('tyear').value = ''; formatMoneyInputs(); };
 TAX_IDS.concat(['tpd','troth']).forEach(id => $(id).addEventListener(['tfs','t401','tpd','troth'].includes(id) ? 'change' : 'input', render));
-const setProj = () => { PROJ_IDS.forEach(id => { $(id).value = PROJ_DEFAULTS[id]; }); $('sinv').checked = true; $('pirmax').checked = true; $('pnqon').checked = false; $('pwdon').checked = false; $('prcirmaa').checked = false; $('psira').checked = false; $('psirmax').checked = true; $('psacct').checked = false; $('vhon').checked = false; NQ_OVR = {}; formatMoneyInputs(); };
+const setProj = () => { PROJ_IDS.forEach(id => { $(id).value = PROJ_DEFAULTS[id]; }); $('sinv').checked = true; $('pirmax').checked = true; $('pnqon').checked = false; $('pwdon').checked = false; $('prcirmaa').checked = false; $('psira').checked = false; $('psirmax').checked = true; $('psacct').checked = false; $('vhon').checked = false; $('psrcirmaa').checked = false; BUD_RET_DEF.forEach(([id, on]) => { $(id).checked = on; }); NQ_OVR = {}; formatMoneyInputs(); };
 $('tstate').innerHTML = Object.keys(STATES).map(k => `<option value="${k}">${STATES[k].n}</option>`).join('');
 ['psacct', 'prcirmaa', 'psira', 'psirmax', 'vhon'].forEach(id => $(id).addEventListener('change', render));
 const syncSpAcct = () => { $('spacct').hidden = !$('psacct').checked; };
 $('psacct').addEventListener('change', syncSpAcct);
+$('psrcirmaa').addEventListener('change', render);
 $('psdob').addEventListener('input', () => maskDate($('psdob')));
 $('pasof').addEventListener('input', () => { maskDate($('pasof')); $('pasofReset').hidden = !$('pasof').value; });
 $('pasofReset').addEventListener('click', () => { $('pasof').value = ''; $('pasofReset').hidden = true; render(); });
@@ -3009,7 +3287,7 @@ function renderNW() {
       <div><span>Interest still to pay</span><b>${m.neverPaid ? '—' : money0(m.interest)}</b></div>
       <div><span>Balance at retirement</span><b>${retBal == null ? '—' : money0(retBal)}</b></div>
     </div>
-    <p class="explain m-8-0">${m.neverPaid ? 'The payment does not cover the monthly interest, so the balance never goes down. Raise the payment or check the rate.' : (m.entered ? 'Uses the payment you entered.' : `Level payment that pays ${money0(m.bal0)} at ${pctTxt(m.rate)} off in ${m.yrs} years.`) + ' Taxes, insurance and escrow are not included. The tax section uses the standard deduction, so mortgage interest is not deducted.'}</p>`}</section>`;
+    <p class="explain m-8-0">${m.neverPaid ? 'The payment does not cover the monthly interest, so the balance never goes down. Raise the payment or check the rate.' : (m.entered ? 'Uses the payment you entered.' : `Level payment that pays ${money0(m.bal0)} at ${pctTxt(m.rate)} off in ${m.yrs} years.`) + ` Taxes, insurance and escrow are not included. ${secRef('taxsec')[0].toUpperCase() + secRef('taxsec').slice(1)} uses the standard deduction, so mortgage interest is not deducted.`}</p>`}</section>`;
   h += mortCard('Mortgage', mp, retRow ? retRow.mort : null);
   if (vhOn) h += mortCard('Vacation home mortgage', vmp, retRow ? retRow.vmort : null);
   if (rows.length) {
@@ -3422,9 +3700,9 @@ function mcPresent(R, ms, bg) {
     ['barely', 'Barely made it', 'var(--c-barely)', '!', `Money lasted, but less than ${c.lo} years of spending left`],
     ['out', 'Ran out of money', 'var(--c-out)', '✕', R.ages.length ? `Typically at age ${R.ages[Math.floor(R.ages.length / 2)]}; earliest ${R.ages[0]}` : 'No scenario ran out']];
   const yearsTxt = v => c.S > 0 ? ` (${(v / c.S).toFixed(1)} years of spending)` : '';
-  const spendTxt = c.S > 0 ? `${money0(c.S)} a year ${c.net ? 'after tax' : 'before tax'}${c.own ? '' : ' (from section 5)'}` : 'no withdrawals';
+  const spendTxt = c.S > 0 ? `${money0(c.S)} a year ${c.net ? 'after tax' : 'before tax'}${c.own ? '' : ` (from ${secRef('spendsec')})`}` : 'no withdrawals';
   let h = '';
-  if (!c.own && !c.wdOn && c.S > 0) h += `<div class="note warn mb12">Withdrawals are turned off in section 5 of Retirement accounts, so the rest of the calculator does not spend this money. The simulation still withdraws ${money0(c.S)} a year from retirement on.</div>`;
+  if (!c.own && !c.wdOn && c.S > 0) h += `<div class="note warn mb12">Withdrawals are turned off in step 2 of ${secRef('spendsec')}, so the rest of the calculator does not spend this money. The simulation still withdraws ${money0(c.S)} a year from retirement on.</div>`;
   if (c.S <= 0) h += `<div class="note warn mb12">The withdrawal amount is $0, so no scenario can run out. Enter a yearly withdrawal to test your plan.</div>`;
   const tone = R.success >= 0.9 ? 'Strong' : R.success >= 0.75 ? 'Fairly safe' : R.success >= 0.5 ? 'At risk' : 'Likely to run short';
   h += `<div class="hero mb12"><div class="k">Chance the money lasts to age ${c.endAge}</div><div class="big">${pc(R.success)}</div>
@@ -3459,11 +3737,11 @@ function mcPresent(R, ms, bg) {
     </tbody></table></div><p class="explain" style="display:block;margin:8px 0 0">Source: Aswath Damodaran, NYU Stern School of Business, “Historical Returns on Stocks, Bonds, Bills and Real Estate” (S&amp;P 500 with dividends, 10-year US Treasury bond, CPI).</p></div></details>`;
   h += `<details class="adv mt10"><summary>How the simulation works</summary><ul class="explain" style="display:block;margin:8px 0 0;padding-left:18px">
     <li>All accounts are treated as one pool starting at ${money0(c.P0)} (your balances today), invested ${Math.round(c.w * 100)}% in stocks and ${Math.round(100 - c.w * 100)}% in bonds, rebalanced every year${c.fee ? `, less ${(c.fee * 100).toFixed(2)}% a year in fees` : ''}. LUV stock is treated like the rest of the pool, so the extra risk of holding one company is not included.</li>
-    <li>Working years add the same 401k, IRA, cash balance, LTI and non-qualified amounts as the Retirement accounts projection.</li>
-    <li>From ${c.fin + 1} on, each year withdraws ${spendTxt}, grown with that scenario’s own inflation.${c.net ? ` To spend that after tax, the withdrawal is grossed up at a ${p1(c.t)} average tax rate${c.tSet ? ' (your entry)' : ' (federal and state tax divided by income in the projection’s retired years)'}.` : ''} ${c.cover ? 'Social Security, other retirement income, spouse wages and non-qualified payouts pay for part of it first.' : 'Social Security, pensions and spouse wages are extra money on top, as in section 5. Non-qualified payouts leave the pool as scheduled.'} Social Security grows with each scenario’s inflation.</li>
+    <li>Working years add the same 401k, IRA, cash balance, LTI and non-qualified amounts as the projection in ${secRef('projsec')}.</li>
+    <li>From ${c.fin + 1} on, each year withdraws ${spendTxt}, grown with that scenario’s own inflation.${c.net ? ` To spend that after tax, the withdrawal is grossed up at a ${p1(c.t)} average tax rate${c.tSet ? ' (your entry)' : ' (federal and state tax divided by income in the projection’s retired years)'}.` : ''} ${c.cover ? 'Social Security, other retirement income, spouse wages and non-qualified payouts pay for part of it first.' : `Social Security, pensions and spouse wages are extra money on top, as in ${secRef('spendsec')}. Non-qualified payouts leave the pool as scheduled.`} Social Security grows with each scenario’s inflation.</li>
     <li>Once RMDs start, any required amount above the withdrawal is taxed at the average rate and the rest is reinvested.</li>
     <li>A scenario “ran out” when the pool could not cover a year’s withdrawal. The four groups compare what is left at age ${c.endAge} with the yearly withdrawal, in today’s dollars.</li>
-    <li>The dashed line runs the same model with your plan’s steady return and inflation every year${R.steadyOut >= 0 ? `; on that path the money runs out at age ${c.yrs[R.steadyOut].age}` : ''}. It can differ from the Retirement accounts table, which taxes each account separately.</li>
+    <li>The dashed line runs the same model with your plan’s steady return and inflation every year${R.steadyOut >= 0 ? `; on that path the money runs out at age ${c.yrs[R.steadyOut].age}` : ''}. It can differ from the table in ${secRef('projsec')}, which taxes each account separately.</li>
     <li>The same inputs give the same draws, so results only change when you change something. “Run again with new random years” picks a fresh set.</li></ul></details>`;
   box.innerHTML = h;
   mcChart(R);
@@ -3895,6 +4173,120 @@ function spendingYears(L) {
   return out;
 }
 
+/* ---------- spouse section: summary line and which conversion fields apply ---------- */
+function renderSpouse() {
+  const mfj = $('tfs').value === 'mfj', acct = $('psacct').checked, mode = $('psrcmode').value;
+  $('spfsnote').hidden = mfj;
+  const own = mode === 'fill' || mode === 'amount';
+  $('psrcfields').hidden = !own;
+  $('psrcfill').closest('.f').hidden = mode !== 'fill'; $('psrcirmaa').closest('label').hidden = mode !== 'fill';
+  $('psrcamt').closest('.f').hidden = mode !== 'amount';
+  $('psrcnote').innerHTML = !acct ? 'Turn on “Spouse has retirement accounts” in step 3 to convert your spouse’s money.'
+    : mode === 'with' ? `Uses your Roth conversion settings in ${secLink('projsec')}: your spouse’s traditional 401k and IRA are converted after yours, in the same years and up to the same bracket.`
+    : mode === 'off' ? 'Only your accounts are converted.'
+    : `Converted after your own conversion each year, in the years below. Conversions start no earlier than the year after you retire.`;
+  const M = LAST && LAST.projMeta, dob = $('psdob').value;
+  const parts = [mfj ? 'Married filing jointly' : 'Not used (filing status is not married filing jointly)'];
+  if (mfj) {
+    parts.push(dob ? 'born ' + dob.slice(-4) : 'same age as you');
+    if (acct) parts.push('accounts ' + money0(['pst401', 'psr401', 'pstira', 'psrira'].reduce((a, id) => a + numVal(id, 0, 1e12), 0)));
+    if (acct && M) parts.push(M.spRcMode === 'with' ? (M.rcMode === 'off' ? 'no Roth conversions' : 'converts with yours') : M.spRcMode === 'off' ? 'no Roth conversions' : `converts ${money0(M.totSpRc || 0)} ${M.spRcFrom}–${M.spRcTo}`);
+  }
+  $('spsum').textContent = parts.join(' · ');
+}
+['psrcmode', 'tfs', 'psacct'].forEach(id => $(id).addEventListener('change', renderSpouse));
+/* ---------- budget ----------
+   A monthly budget for this year (today's dollars). Step 1 shows what the calculator already takes out of pay; the
+   categories are yours. Items ticked "In retirement" make up a retirement budget, compared with the living expenses
+   in the Spending section (see secRef). */
+let BUD_LAST = null;
+function renderBudget() {
+  const box = $('budout'), sumEl = $('budsum');
+  if (!LAST) { box.innerHTML = '<div class="note err">Fix the highlighted inputs above to see the budget.</div>'; sumEl.textContent = ''; return; }
+  const S = LAST.spendRows || spendingYears(LAST), RT = S.length ? [] : retSpendRows(LAST);
+  const R = S[0] || RT[0];
+  const mo = v => money0(v / 12), m = v => money0(v);
+  const groups = [...document.querySelectorAll('#budsec fieldset[data-bgrp]')].map(fs => ({name: fs.dataset.bgrp,
+    items: [...fs.querySelectorAll('input.bud')].map(el => ({id: el.id, label: el.closest('.brow').querySelector('label').childNodes[0].textContent.trim(), v: numVal(el.id, 0, 1e9), ret: $(el.id.replace('bud_', 'budr_')).checked}))}));
+  groups.forEach(g => { g.total = g.items.reduce((a, it) => a + it.v, 0); g.retTotal = g.items.reduce((a, it) => a + (it.ret ? it.v : 0), 0); });
+  const budget = groups.reduce((a, g) => a + g.total, 0), retBudget = groups.reduce((a, g) => a + g.retTotal, 0);
+  if (!R) { box.innerHTML = '<div class="note">There are no projection years to budget against.</div>'; sumEl.textContent = budget > 0 ? `${m(budget)}/mo budgeted` : ''; return; }
+  // The pre-tax lines come from the tax estimate for the same year, so they match section 3 line for line.
+  const TX = (R.ret ? null : renderTax(LAST.r, LAST.year, LAST.inp, LAST.as, LAST.finalYear, LAST.proj, LAST.firstYear, R.y)) || {};
+  const k401 = TX.pre401k != null ? TX.pre401k : (R.contrib ? R.contrib.k401t : 0), hsa = TX.hsaC != null ? TX.hsaC : (R.contrib ? R.contrib.hsa : 0);
+  const pretax = TX.otherPre != null ? TX.otherPre : numVal('tpre', 0, 1e9);
+  const other = Math.max(0, R.cTot - (R.contrib ? R.contrib.k401t + R.contrib.hsa : 0));
+  const A = {tax: R.fed + R.state, fica: R.fica.total, k401, hsa, pretax, contrib: other, prem: R.prem || 0, mort: R.mort || 0};
+  Object.entries(A).forEach(([k, v]) => { const el = $('bauto_' + k); if (el) el.value = money0(v / 12); });
+  $('budyr').textContent = String(R.y);
+  const fixed = Object.values(A).reduce((a, v) => a + v, 0), left = (R.cash - fixed) / 12, spare = left - budget;
+  BUD_LAST = {y: R.y, budget, retBudget, left, spare, groups};
+  sumEl.textContent = budget > 0 ? `${m(budget)}/mo budgeted · ${spare >= -0.5 ? m(spare) + '/mo left over' : m(-spare) + '/mo short'} in ${R.y}` : `${m(left)}/mo to budget in ${R.y}`;
+  if (lazySkip('budsec', 'body', renderBudget)) return;
+  const wdOn = $('pwdon').checked, pwd = numVal('pwd', 0, 1e9), net = $('pwdmode').value === 'net';
+  const retMort = (LAST.proj || []).filter(o => o.y > LAST.finalYear).length ? (() => { const y = LAST.finalYear + 1, mp = mortgagePlan(), vp = $('vhon').checked ? mortgagePlan('v') : null; return mp.paidYear(y) + (vp ? vp.paidYear(y) : 0); })() : 0;
+  const neg = v => '−' + money0(v);
+  let h = `<div class="taxstats">
+    <div class="stat"><div class="k">Cash income, ${R.y}</div><div class="n">${mo(R.cash)}</div><div class="d">a month: pay, STI, per diem and other cash income</div></div>
+    <div class="stat"><div class="k">Left to budget</div><div class="n">${m(left)}</div><div class="d">a month after taxes, savings and the fixed costs in step 1</div></div>
+    <div class="stat"><div class="k">Budgeted</div><div class="n">${budget > 0 ? m(budget) : '—'}</div><div class="d">${budget > 0 ? 'a month across your categories' : 'enter amounts in steps 2 to 10'}</div></div>
+    <div class="stat"><div class="k">${spare >= -0.5 ? 'Left over' : 'Short'}</div><div class="n" style="color:${spare >= -0.5 ? 'var(--good)' : 'var(--bad)'}">${budget > 0 ? (spare >= -0.5 ? '+' + m(spare) : neg(-spare)) : '—'}</div><div class="d">${budget > 0 ? `a month; ${money0(Math.abs(spare) * 12)} for the year` : 'a month'}</div></div>
+  </div>`;
+  h += `<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
+  <section class="card"><h3>Monthly budget, ${R.y}</h3>
+    ${row('Cash income', mo(R.cash), 'Pay, sick leave, STI, per diem, spouse wages and other income; LTI stock is not cash.', 'tot')}
+    ${row('Income tax', neg(A.tax / 12), 'Federal, state and local.', 'sub')}
+    ${row('Social Security and Medicare tax', neg(A.fica / 12), '', 'sub')}
+    ${A.k401 > 0.5 ? row('Pre-tax self 401k', neg(A.k401 / 12), `${money0(A.k401)} for the year, as in ${secLink('taxsec')}.`, 'sub') : ''}
+    ${A.hsa > 0.5 ? row('HSA contribution', neg(A.hsa / 12), `${money0(A.hsa)} for the year, as in ${secLink('taxsec')}.`, 'sub') : ''}
+    ${A.pretax > 0.5 ? row('Other pre-tax deductions', neg(A.pretax / 12), `${money0(A.pretax)} for the year, as in ${secLink('taxsec')}; entered under Taxes in ${secLink('inputsPanel')}. ${secRef('spendsec')[0].toUpperCase() + secRef('spendsec').slice(1)} does not subtract these, so this budget is a little tighter.`, 'sub') : ''}
+    ${A.contrib > 0.5 ? row('Other savings from pay', neg(A.contrib / 12), 'Roth 401k, non-qualified deferral, IRAs, spouse 401k and IRA.', 'sub') : ''}
+    ${A.prem > 0.5 ? row('SWAPA disability premiums', neg(A.prem / 12), '', 'sub') : ''}
+    ${A.mort > 0.5 ? row('Mortgage payments', neg(A.mort / 12), 'Principal and interest; property taxes and insurance go in Housing if they are not in escrow.', 'sub') : ''}
+    ${row('Left to budget', m(left), '', 'tot')}
+    ${groups.filter(g => g.total > 0.5).map(g => row(esc(g.name), neg(g.total), g.items.filter(it => it.v > 0.5).map(it => `${esc(it.label)} ${money0(it.v)}`).join(' · '), 'sub')).join('')}
+    ${budget > 0 ? row(spare >= -0.5 ? 'Left over' : 'Short', spare >= -0.5 ? '+' + m(spare) : neg(-spare), spare >= -0.5 ? 'Not yet assigned to anything.' : 'More is budgeted than is left after taxes, savings and fixed costs.', 'tot', spare >= -0.5 ? 'var(--good)' : 'var(--bad)') : ''}
+  </section>
+  <section class="card"><h3>Where the budget goes</h3>
+    ${budget > 0 ? `<div class="bbars" role="list">${groups.filter(g => g.total > 0.5).sort((a, b) => b.total - a.total).map(g => `<div class="bbar" role="listitem"><span>${esc(g.name)}</span><span class="tr"><span class="fl" style="display:block;width:${(g.total / Math.max(...groups.map(x => x.total)) * 100).toFixed(1)}%"></span></span><span class="v">${m(g.total)}</span></div>`).join('')}</div>
+      <p class="explain m-8-0 sm blk">${groups.filter(g => g.total > 0.5).sort((a, b) => b.total - a.total).map(g => `${esc(g.name)} ${Math.round(g.total / budget * 100)}%`).join(' · ')} of the budget.</p>` : '<p class="explain m0">Enter what you spend, or expect to spend, each month in steps 2 to 10. Leave anything you don’t have at $0.</p>'}
+    <h4 class="m-8-0">In retirement</h4>
+    ${row('Retirement budget', m(retBudget), `Items ticked “In retirement”, in today’s dollars; ${money0(retBudget * 12)} a year.${retMort > 0.5 ? ` A mortgage is still being paid in ${LAST.finalYear + 1} (${mo(retMort)} a month), on top of this.` : ''}`, 'tot')}
+    ${row('Living expenses in retirement now', wdOn && pwd > 0 ? m(pwd / 12) : 'Off', wdOn && pwd > 0 ? `${money0(pwd)} a year, ${net ? 'after' : 'before'} tax, from step 2 of ${secLink('spendsec')}.` : `Turned off in step 2 of ${secLink('spendsec')}.`, 'sub')}
+    <div class="btnrow"><button type="button" id="budUseNow"${budget > 0 ? '' : ' disabled'}>Use ${budget > 0 ? m(budget) : 'the budget'} as desired spending</button><button type="button" id="budUseRet"${retBudget > 0 ? '' : ' disabled'}>Use ${retBudget > 0 ? m(retBudget) : 'the retirement budget'} for retirement</button></div>
+    <p class="explain m-8-0 sm blk">The first sets “Desired spending” in step 1 of ${secLink('spendsec')}. The second turns on retirement withdrawals there and sets living expenses to the retirement budget, after tax. Nothing changes until you press one.</p>
+  </section></div>
+  <p class="explain m-8-0 sm blk">Amounts are per month in today’s dollars. Step 1 comes from ${R.y}${S.length ? '' : ' (your first retirement year)'}; the categories are yours to enter. Mortgage payments are already counted, so don’t enter them again under Housing.</p>`;
+  box.innerHTML = h;
+  $('budUseNow').addEventListener('click', () => { $('sdes').value = fmtMoneyStr(String(Math.round(budget))); render(); toast(`Desired spending set to ${m(budget)} a month`); });
+  $('budUseRet').addEventListener('click', () => { $('pwdon').checked = true; $('pwd').value = fmtMoneyStr(String(Math.round(retBudget * 12))); $('pwdmode').value = 'net'; render(); toast(`Retirement living expenses set to ${money0(retBudget * 12)} a year, after tax`); });
+}
+BUD_RET_IDS.forEach(id => $(id).addEventListener('change', render));
+// Retirement years for the Spending table, through the "Project through age" year: the same columns as the working years.
+// Cash income is Social Security, pensions and other income, spouse wages, non-qualified payouts, RMDs and withdrawals.
+function retSpendRows(L) {
+  if (!L || !L.proj || !L.proj.length) return [];
+  const inp = L.inp, irsg = L.as.irsGrowth, start = L.proj[0].y, inflR = numVal('pinf', 0, 20) / 100;
+  const otherInc = numVal('toth', 0, 1e9), wdOn = $('pwdon').checked, wd0 = numVal('pwd', 0, 1e9), net = $('pwdmode').value === 'net';
+  const ytBy = {}; (L.yt || []).forEach(t => { ytBy[t.y] = t; });
+  const taxFor = y => ytBy[y] || renderTax(L.r, L.year, inp, L.as, L.finalYear, L.proj, L.firstYear, y) || {};
+  const mpH = mortgagePlan(), mpV = $('vhon').checked ? mortgagePlan('v') : null;
+  return L.proj.filter(o => o.y > L.finalYear).map(o => {
+    const y = o.y, t = taxFor(y), fs = household(inp, y).fs, sc = o.iraScale > 0 ? o.iraScale : 1;
+    const spW = o.spWages || 0, spK = o.spK || 0, spIra = ((o.spIraT || 0) + (o.spIraR || 0)) / sc;
+    const wdTot = Object.values(o.wd || {}).reduce((a, v) => a + v, 0);
+    const inc = {ss: o.ss || 0, pension: o.otherRet || 0, other: otherInc + otherIncFor(inp, y), spouse: spW, nq: o.nqDist || 0, rmd: o.rmd || 0, wd: wdTot};
+    const cash = Object.values(inc).reduce((a, v) => a + v, 0);
+    const fica = ficaOf(y, 0, spW, fs, irsg), fed = t.tax || 0, state = t.state || 0, irmaa = (ytBy[y] && ytBy[y].irmaa) || 0;
+    const cTot = spK + spIra, taxes = fed + state + fica.total;
+    const avail = cash - cTot - taxes - irmaa;
+    const mortH = mpH.paidYear(y), mortV = mpV ? mpV.paidYear(y) : 0, mort = mortH + mortV, free = avail - mort;
+    const desired = wdOn && wd0 > 0 ? wd0 * Math.pow(1 + inflR, y - start) : 0;
+    // After tax: what is left after taxes and the mortgage against the target. Before tax: taxes come out of the target.
+    const short = desired > 0 ? (net ? desired - free : desired - (free + fed + state)) : 0;
+    return {y, age: o.age, ret: true, inc, cash, cTot, fed, state, fica, irmaa, taxes, prem: 0, avail, mort, free, desired, short, cuts: [], unmet: 0, acctShort: o.wdShort || 0};
+  });
+}
 // Sankey diagram of one year: where the cash comes from, then where it goes.
 function sankeyHtml(R, des0) {
   const C = {inc: 'var(--s1)', save: 'var(--s3)', tax: 'var(--s8)', prem: 'var(--s2)', spend: 'var(--s7)', left: 'var(--s9)', short: 'var(--s4)', mort: 'var(--s5)'};
@@ -3961,7 +4353,7 @@ function sankeyHtml(R, des0) {
 }
 function renderSpend() {
   const box = $('spendout'), sumEl = $('spendsum');
-  const S = spendingYears(LAST);
+  const S = spendingYears(LAST); if (LAST) LAST.spendRows = S;
   if (!S.length) { box.innerHTML = '<div class="note">There are no working years left to show.</div>'; sumEl.textContent = ''; return; }
   const des0 = numVal('sdes', 0, 1e9);
   const sel = $('syear'), want = +sel.value || S[0].y;
@@ -4005,8 +4397,8 @@ function renderSpend() {
     ${line('Medicare tax', neg(R.fica.med), 'sub', '1.45% of all wages, plus 0.9% over $250,000 joint ($200,000 single).')}
     ${R.prem > 0.5 ? line('SWAPA disability premiums', neg(R.prem)) : ''}
     ${line('Available to spend', money0(R.avail), 'tot', `${mo(R.avail)} a month. Company money (NEC, profit sharing, cash balance plan) is not counted: it never reaches your paycheck.`)}
-    ${R.mortH > 0.5 ? line('Home mortgage payments', neg(R.mortH), 'sub', `Principal and interest${R.mpH.extra > 0 ? ' plus extra principal' : ''}, from Net worth.${R.mpH.payoff && R.mpH.payoff.y === R.y ? ` Paid off in ${MONTHS[R.mpH.payoff.m]} ${R.y}.` : ''}`) : ''}
-    ${R.mortV > 0.5 ? line('Vacation home mortgage payments', neg(R.mortV), 'sub', `Principal and interest${R.mpV.extra > 0 ? ' plus extra principal' : ''}, from Net worth.${R.mpV.payoff && R.mpV.payoff.y === R.y ? ` Paid off in ${MONTHS[R.mpV.payoff.m]} ${R.y}.` : ''}`) : ''}
+    ${R.mortH > 0.5 ? line('Home mortgage payments', neg(R.mortH), 'sub', `Principal and interest${R.mpH.extra > 0 ? ' plus extra principal' : ''}, from ${secRef('nwsec')}.${R.mpH.payoff && R.mpH.payoff.y === R.y ? ` Paid off in ${MONTHS[R.mpH.payoff.m]} ${R.y}.` : ''}`) : ''}
+    ${R.mortV > 0.5 ? line('Vacation home mortgage payments', neg(R.mortV), 'sub', `Principal and interest${R.mpV.extra > 0 ? ' plus extra principal' : ''}, from ${secRef('nwsec')}.${R.mpV.payoff && R.mpV.payoff.y === R.y ? ` Paid off in ${MONTHS[R.mpV.payoff.m]} ${R.y}.` : ''}`) : ''}
     ${R.mort > 0.5 ? line('Left for other spending', money0(R.free), 'tot', `${mo(R.free)} a month after the mortgage payments. Property taxes and insurance are part of your other spending.`) : ''}
   </section>`;
   if (des0 > 0) {
@@ -4021,15 +4413,24 @@ function renderSpend() {
       <p class="note mt8">The suggested cuts are not applied to the retirement projection; change the contribution inputs to see their effect.${R.x.ps && R.x.ps.overLimit > 0.5 && R.cuts.some(c => c.k === 'k401t' || c.k === 'k401r') ? ' Part of your profit sharing is over the annual additions limit and paid as cash; cutting your own 401k makes room for it in the plan, so the cash freed is a little less than shown.' : ''}</p></section>`;
   }
   h += `</div>`;
-  // Year table
-  h += `<section class="card wide mt14"><div class="hd"><h3>By year, ${S[0].y}–${S[S.length - 1].y}</h3><span class="tag set">Full calendar years</span></div><div class="scroll mh520"><table><thead><tr>
-    <th>Year</th><th>Age</th><th>Cash income</th><th>Your contributions</th><th>Federal tax</th><th>State tax</th><th>FICA</th>${S.some(r => r.prem > 0.5) ? '<th>Disability premiums</th>' : ''}<th>Available / year</th>${S.some(q => q.mort > 0.5) ? '<th>Mortgage payments</th><th>After mortgage / month</th>' : '<th>Available / month</th>'}${des0 > 0 ? '<th>Desired / month</th><th>Short (−) or spare / month</th><th style="text-align:left">Cut to reach it</th>' : ''}</tr></thead><tbody>
-    ${S.map(r => `<tr${r.y === R.y ? ' class="now"' : ''}><td>${r.y}</td><td>${r.age}</td><td>${money0(r.cash)}</td><td>${money0(r.cTot)}</td><td>${money0(r.fed)}</td><td>${money0(r.state)}</td><td>${money0(r.fica.total)}</td>${S.some(q => q.prem > 0.5) ? `<td>${money0(r.prem)}</td>` : ''}<td>${money0(r.avail)}</td>${S.some(q => q.mort > 0.5) ? `<td>${r.mort > 0.5 ? money0(r.mort) : '—'}</td><td><b>${mo(r.free)}</b></td>` : `<td><b>${mo(r.avail)}</b></td>`}${des0 > 0 ? `<td>${mo(r.desired)}</td><td style="color:${r.short > 0.5 ? 'var(--bad)' : 'var(--good)'}">${r.short > 0.5 ? '−' + mo(r.short) : '+' + mo(-r.short)}</td><td style="white-space:normal;min-width:260px;text-align:left">${r.cuts.length ? r.cuts.map(c => esc(c.name) + ' ' + money0(c.cut)).join('; ') + (r.unmet > 0.5 ? '; still short ' + money0(r.unmet) : '') : dash}</td>` : ''}</tr>`).join('')}
-    </tbody>${(() => {
-      const sum = f => S.reduce((t, r) => t + f(r), 0), hp = S.some(q => q.prem > 0.5), n = S.length * 12;
-      const left = sum(r => Math.max(0, -r.short)), short = sum(r => Math.max(0, r.short));
-      return `<tfoot><tr class="tot"><td><b>Total</b></td><td></td><td><b>${money0(sum(r => r.cash))}</b></td><td><b>${money0(sum(r => r.cTot))}</b></td><td><b>${money0(sum(r => r.fed))}</b></td><td><b>${money0(sum(r => r.state))}</b></td><td><b>${money0(sum(r => r.fica.total))}</b></td>${hp ? `<td><b>${money0(sum(r => r.prem))}</b></td>` : ''}<td><b>${money0(sum(r => r.avail))}</b></td>${S.some(q => q.mort > 0.5) ? `<td><b>${money0(sum(r => r.mort))}</b></td><td><b>${money0(sum(r => r.free) / n)}</b> avg</td>` : `<td><b>${money0(sum(r => r.avail) / n)}</b> avg</td>`}${des0 > 0 ? `<td><b>${money0(sum(r => r.desired) / n)}</b> avg</td><td>${left > 0.5 ? '+' + money0(left) : ''}${left > 0.5 && short > 0.5 ? ' / ' : ''}${short > 0.5 ? '−' + money0(short) : ''}</td><td></td>` : ''}</tr></tfoot>`;
-    })()}</table></div></section>`;
+  // Year table: working years, then retirement through the "Project through age" year.
+  {
+    const RT = retSpendRows(LAST), T = S.concat(RT);
+    const hp = T.some(q => q.prem > 0.5), hm = T.some(q => q.mort > 0.5), hi = RT.some(q => q.irmaa > 0.5), hd = des0 > 0 || RT.some(q => q.desired > 0.5);
+    const net = $('pwdmode').value === 'net';
+    const cols = 7 + (hp ? 1 : 0) + (hi ? 1 : 0) + 1 + (hm ? 2 : 1) + (hd ? 3 : 0);
+    const rowHtml = r => `<tr${r.y === R.y ? ' class="now"' : ''}><td>${r.y}</td><td>${r.age}</td><td>${money0(r.cash)}</td><td>${r.cTot > 0.5 ? money0(r.cTot) : dash}</td><td>${money0(r.fed)}</td><td>${money0(r.state)}</td><td>${r.fica.total > 0.5 ? money0(r.fica.total) : dash}</td>${hp ? `<td>${r.prem > 0.5 ? money0(r.prem) : dash}</td>` : ''}${hi ? `<td>${r.irmaa > 0.5 ? money0(r.irmaa) : dash}</td>` : ''}<td>${money0(r.avail)}</td>${hm ? `<td>${r.mort > 0.5 ? money0(r.mort) : dash}</td><td><b>${mo(r.free)}</b></td>` : `<td><b>${mo(r.avail)}</b></td>`}${hd ? (r.desired > 0.5 ? `<td>${mo(r.desired)}</td><td style="color:${r.short > 0.5 ? 'var(--bad)' : 'var(--good)'}">${r.short > 0.5 ? '−' + mo(r.short) : '+' + mo(Math.max(0, -r.short))}</td>` : `<td>${dash}</td><td>${dash}</td>`) + `<td style="white-space:normal;min-width:260px;text-align:left">${r.ret ? (r.acctShort > 0.5 ? `The accounts run short by ${money0(r.acctShort)}` : dash) : r.cuts.length ? r.cuts.map(c => esc(c.name) + ' ' + money0(c.cut)).join('; ') + (r.unmet > 0.5 ? '; still short ' + money0(r.unmet) : '') : dash}</td>` : ''}</tr>`;
+    const sum = (A, f) => A.reduce((t, r) => t + f(r), 0);
+    const foot = (lbl, A) => { if (!A.length) return ''; const n = A.length * 12, left = sum(A, r => r.desired > 0.5 ? Math.max(0, -r.short) : 0), short = sum(A, r => r.desired > 0.5 ? Math.max(0, r.short) : 0), nd = A.filter(r => r.desired > 0.5).length * 12;
+      return `<tr class="tot"><td><b>${lbl}</b></td><td></td><td><b>${money0(sum(A, r => r.cash))}</b></td><td><b>${money0(sum(A, r => r.cTot))}</b></td><td><b>${money0(sum(A, r => r.fed))}</b></td><td><b>${money0(sum(A, r => r.state))}</b></td><td><b>${money0(sum(A, r => r.fica.total))}</b></td>${hp ? `<td><b>${money0(sum(A, r => r.prem))}</b></td>` : ''}${hi ? `<td><b>${money0(sum(A, r => r.irmaa))}</b></td>` : ''}<td><b>${money0(sum(A, r => r.avail))}</b></td>${hm ? `<td><b>${money0(sum(A, r => r.mort))}</b></td><td><b>${money0(sum(A, r => r.free) / n)}</b> avg</td>` : `<td><b>${money0(sum(A, r => r.avail) / n)}</b> avg</td>`}${hd ? `<td>${nd ? `<b>${money0(sum(A, r => r.desired) / nd)}</b> avg` : ''}</td><td>${left > 0.5 ? '+' + money0(left) : ''}${left > 0.5 && short > 0.5 ? ' / ' : ''}${short > 0.5 ? '−' + money0(short) : ''}</td><td></td>` : ''}</tr>`; };
+    const endAge = RT.length ? RT[RT.length - 1].age : S[S.length - 1].age;
+    h += `<section class="card wide mt14"><div class="hd"><h3>By year, ${T[0].y}–${T[T.length - 1].y} (through age ${endAge})</h3><span class="tag set">Full calendar years</span></div><div class="scroll mh520"><table><thead><tr>
+    <th>Year</th><th>Age</th><th>Cash income</th><th>Your contributions</th><th>Federal tax</th><th>State tax</th><th>FICA</th>${hp ? '<th>Disability premiums</th>' : ''}${hi ? '<th>Medicare surcharges</th>' : ''}<th>Available / year</th>${hm ? '<th>Mortgage payments</th><th>After mortgage / month</th>' : '<th>Available / month</th>'}${hd ? '<th>Desired / month</th><th>Short (−) or spare / month</th><th style="text-align:left">Cut to reach it</th>' : ''}</tr></thead><tbody>
+    ${S.length ? `<tr class="grp"><td colspan="${cols}">Working years</td></tr>` + S.map(rowHtml).join('') : ''}
+    ${RT.length ? `<tr class="grp"><td colspan="${cols}">Retirement, ${RT[0].y}–${RT[RT.length - 1].y}</td></tr>` + RT.map(rowHtml).join('') : ''}
+    </tbody><tfoot>${foot('Working years', S)}${foot('Retirement', RT)}${S.length && RT.length ? foot('Total', T) : ''}</tfoot></table></div>
+    ${RT.length ? `<p class="explain m-8-0 sm">Retirement rows: cash income is Social Security, pensions and other income, spouse wages, non-qualified payouts, RMDs and the living-expense withdrawals from the accounts (Roth conversions are not cash). ${hd && RT.some(q => q.desired > 0.5) ? `Desired is your yearly living expenses from step 2 above, ${net ? 'after tax, compared with what is left after taxes and the mortgage' : 'before tax, so federal and state income tax come out of it; it is compared with cash income less contributions, FICA, Medicare surcharges and the mortgage'}. ` : 'Turn on “Withdraw for living expenses in retirement” in step 2 above to compare retirement years with a spending target. '}Mortgage payments are not part of the living-expense withdrawal, so a mortgage still being paid in retirement shows up as a shortfall.</p>` : ''}</section>`;
+  }
   // Lifetime totals: what is available to spend, and how much of it your spending uses, working years and retirement.
   {
     const sum = f => S.reduce((t, r) => t + f(r), 0);
@@ -4079,7 +4480,7 @@ function renderSpend() {
   const P = LAST.proj.filter(o => o.y > LAST.finalYear);
   if ($('pwdon').checked && P.length) {
     const short = P.filter(o => o.wdShort > 0.5);
-    h += `<section class="card wide mt14"><h3>Spending in retirement</h3>${row('Planned withdrawal', money0(numVal('pwd', 0, 1e12)) + ' a year', `In today’s dollars, ${$('pwdmode').value === 'net' ? 'after tax' : 'before tax'}, grown with inflation. ${P[0].y}: ${money0(P[0].wd || 0)}.`, '')}${row('Years the accounts fall short', short.length ? String(short.length) : 'None', short.length ? `First short in ${short[0].y}. See the retirement accounts section.` : 'The accounts cover the withdrawal every year of the projection.', 'sub')}</section>`;
+    h += `<section class="card wide mt14"><h3>Spending in retirement</h3>${row('Planned withdrawal', money0(numVal('pwd', 0, 1e12)) + ' a year', `In today’s dollars, ${$('pwdmode').value === 'net' ? 'after tax' : 'before tax'}, grown with inflation. ${P[0].y}: ${money0(P[0].wd || 0)}.`, '')}${row('Years the accounts fall short', short.length ? String(short.length) : 'None', short.length ? `First short in ${short[0].y}. See ${secRef('projsec')}.` : 'The accounts cover the withdrawal every year of the projection.', 'sub')}</section>`;
   }
   h += sankeyHtml(R, des0);
   box.innerHTML = h;
@@ -4183,7 +4584,7 @@ function renderLol(rows, inp, as, finalYear, retTxt) {
     <p class="note mt8">Share of MBE is income while disabled (loss of license, STD and LTD benefits plus sick leave) over MBE for the months on loss of license, including the 60-day wait. NEC and cash balance credits cover the whole year: flying pay, sick leave pay and MBE while on the benefit. Amounts over the IRS compensation limit are paid as cash.</p></section>`;
   box.innerHTML = h + plans + rules;
 }
-['taxsec', 'lolsec', 'spendsec', 'nwsec', 'chartsec'].forEach(id => $(id).addEventListener('toggle', () => { if ($(id).open) flushLazy(id); }));
+['taxsec', 'lolsec', 'spendsec', 'budsec', 'nwsec', 'chartsec'].forEach(id => $(id).addEventListener('toggle', () => { if ($(id).open) flushLazy(id); }));
 /* ---------- color theme: Auto follows the device; Light and Dark override it ---------- */
 (() => {
   const btns = [...document.querySelectorAll('.theme button')];
@@ -4194,6 +4595,43 @@ function renderLol(rows, inp, as, finalYear, retTxt) {
   let th = 'auto'; try { th = localStorage.getItem('swacalc_theme') || 'auto'; } catch (e) {}
   apply(th);
   btns.forEach(b => b.addEventListener('click', () => { apply(b.dataset.th); try { localStorage.setItem('swacalc_theme', b.dataset.th); } catch (e) {} }));
+})();
+/* ---------- section numbers ----------
+   The side menu's order is the one source of section numbers. Each section's title shows its number, the Jump to links
+   show it too, and text refers to sections with secRef / secLink ("section 6 (Spending)"), so adding or moving a
+   section renumbers everything. Static HTML uses <a class="secref" data-sec="id"> and data-sectext="... {id} ...". */
+function secLinks() { return [...document.querySelectorAll('#sidenav li:not(.sntop) > a')]; }
+function secNo(id) { return secLinks().findIndex(a => a.getAttribute('href') === '#' + id) + 1; }
+function secName(id) { const a = secLinks().find(a => a.getAttribute('href') === '#' + id); return a ? a.textContent.trim() : id; }
+function secRef(id) { const n = secNo(id); return n ? `section ${n} (${secName(id)})` : secName(id); }
+function secLink(id) { return `<a href="#${id}" class="secref">${secRef(id)}</a>`; }
+function fillSecRefs(root) {
+  (root || document).querySelectorAll('a.secref[data-sec]').forEach(a => { a.textContent = secRef(a.dataset.sec); });
+  (root || document).querySelectorAll('[data-sectext]').forEach(el => { el.textContent = el.dataset.sectext.replace(/\{(\w+)\}/g, (_, id) => secRef(id)); });
+}
+/* ---------- version tracker: header line, what's new, history ---------- */
+(() => {
+  const esc2 = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const when = e => e.date ? (e.dateTo ? `${verDate(e.date, {month: 'long', day: 'numeric'})} – ${verDate(e.dateTo)}` : verDate(e.date)) : 'Earlier';
+  $('verline').innerHTML = `<b>Version ${APP_VERSION}</b> · updated ${esc2(verDate(APP_DATE))} · <a href="#versec" id="verlink">What changed</a>`;
+  $('versum').textContent = `Version ${APP_VERSION}, ${verDate(APP_DATE)}`;
+  $('verlist').innerHTML = CHANGELOG.map((e, i) => `<div class="vitem${i ? '' : ' cur'}"><div class="vh"><span class="vn">Version ${e.v}</span><span class="vd">${esc2(when(e))}</span>${i ? '' : '<span class="vtag">Current</span>'}</div>
+    <div class="vt">${esc2(e.title)}</div><ul>${e.items.map(t => `<li>${esc2(t)}</li>`).join('')}</ul></div>`).join('');
+  const openHist = () => { const d = $('versec'); d.open = true; setTimeout(() => d.scrollIntoView({behavior: 'smooth', block: 'start'}), 0); };
+  $('verlink').addEventListener('click', e => { e.preventDefault(); openHist(); });
+  let seen = null; try { seen = localStorage.getItem(VERSION_SEEN_KEY); } catch (e) {}
+  if (seen === APP_VERSION) return;
+  // Everything released since the version this browser last saw (all of the latest one on a first visit).
+  const fresh = CHANGELOG.filter((e, i) => seen ? verCmp(e.v, seen) > 0 : i === 0);
+  if (!fresh.length) { try { localStorage.setItem(VERSION_SEEN_KEY, APP_VERSION); } catch (e) {} return; }
+  const box = $('whatsnew');
+  box.innerHTML = `<div class="wn"><b>Updated to version ${APP_VERSION}</b> (${esc2(verDate(APP_DATE))})${seen ? `, from version ${esc2(seen)}` : ''}. What changed:<ul>` +
+    fresh.flatMap(e => e.items.slice(0, fresh.length > 1 ? 2 : 4).map(t => `<li>${fresh.length > 1 ? `<b>${e.v}:</b> ` : ''}${esc2(t)}</li>`)).join('') +
+    `</ul></div><button type="button" id="wnAll">See all changes</button><button type="button" id="wnClose">Dismiss</button>`;
+  box.hidden = false;
+  const done = () => { box.hidden = true; try { localStorage.setItem(VERSION_SEEN_KEY, APP_VERSION); } catch (e) {} };
+  $('wnClose').addEventListener('click', done);
+  $('wnAll').addEventListener('click', () => { done(); openHist(); });
 })();
 /* ---------- print one section ----------
    Each section listed in the side menu gets a "Print section" button. It opens the section (running anything
@@ -4235,7 +4673,7 @@ function renderLol(rows, inp, as, finalYear, retTxt) {
       const oldTitle = document.title, oldTheme = root.getAttribute('data-theme');
       const host = document.createElement('div'); host.id = 'printhost';
       const head = document.createElement('header'); head.className = 'prhead';
-      head.innerHTML = `<div class="prk">Section ${n}</div><h1>${esc(name)}</h1><p>${esc(oldTitle)} · Generated ${esc(genText(d))}</p>`;
+      head.innerHTML = `<div class="prk">Section ${n}</div><h1>${esc(name)}</h1><p>${esc(oldTitle)} · Version ${APP_VERSION} · Generated ${esc(genText(d))}</p>`;
       const c = el.cloneNode(true);
       copyValues(el, c);
       c.querySelectorAll('.prbtn,.prbar').forEach(x => x.remove());
@@ -4275,6 +4713,27 @@ function renderLol(rows, inp, as, finalYear, retTxt) {
     else el.insertBefore(bar, el.firstChild);
   });
 })();
+/* ---------- section numbers on titles, Jump to links and references ---------- */
+(() => {
+  secLinks().forEach((a, i) => {
+    const id = a.getAttribute('href').slice(1), el = document.getElementById(id); if (!el) return;
+    const badge = () => { const b = document.createElement('span'); b.className = 'secno'; b.innerHTML = `<span class="vh">Section </span>${i + 1}`; return b; };
+    if (el.tagName === 'DETAILS') { const sm = el.querySelector(':scope > summary'); if (sm) sm.insertBefore(badge(), sm.querySelector('.t') || sm.firstChild); }
+    else if (id === 'inputsPanel') { const h2 = el.querySelector('h2'); if (h2) h2.prepend(badge()); }
+    else if (id === 'out') { const h2 = document.querySelector('#outhead h2'); if (h2) h2.prepend(badge()); const bar = document.querySelector('#outhead + .prbar'); if (bar) $('outhead').appendChild(bar); }
+  });
+  document.querySelectorAll('.secnav a[href^="#"]').forEach(a => { const n = secNo(a.getAttribute('href').slice(1)); if (n) a.insertAdjacentHTML('afterbegin', `<span class="jn" aria-hidden="true">${n}</span>`); });
+  fillSecRefs();
+})();
+// Links to a section open it (and draw anything it was waiting to draw) before scrolling there.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.secref'); if (!a) return;
+  const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+  e.preventDefault();
+  if (el.tagName === 'DETAILS') el.open = true;
+  try { if (typeof flushLazy === 'function') flushLazy(el.id); } catch (err) {}
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
 /* ---------- side navigation ---------- */
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.tospend'); if (!a) return; e.preventDefault(); const t = $('spendsec'); t.open = true; t.scrollIntoView({block: 'start'}); });
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.tolol'); if (!a) return; e.preventDefault(); const t = $('lolsec'); t.open = true; t.scrollIntoView({block: 'start'}); t.querySelector('summary').focus({preventScroll: true}); });
@@ -4347,7 +4806,7 @@ function buildReport(d) {
 
   h += `<header class="hdr"><div><div class="eyebrow">Compensation and retirement summary</div><h1>Pilot Pay-Taxes-Spending-Balances-Net Worth Calculator</h1>
     <div class="sub">Calculation year ${L.year} · Tax year ${T ? T.year : L.year} · Retirement date ${esc(L.retTxt)} · Final year of pay ${L.finalYear}</div></div>
-    <div class="stamp"><div class="k">Date of calculation</div><div class="n">${esc(longNow(d))}</div></div></header>`;
+    <div class="stamp"><div class="k">Date of calculation</div><div class="n">${esc(longNow(d))}</div><div class="k" style="margin-top:6px">Calculator version</div><div class="n">${APP_VERSION} (${esc(verDate(APP_DATE))})</div></div></header>`;
 
   h += '<div class="disc"><b>Disclaimer:</b> For educational purposes only. This is not financial or tax advice. Figures are estimates based on the inputs and assumptions listed below; consult a qualified financial or tax professional before making decisions.</div>';
   h += `<div class="kpis">
@@ -4381,6 +4840,7 @@ function buildReport(d) {
       Object.keys(NQ_OVR).length ? ['Non-qualified elections by year', Object.keys(NQ_OVR).sort().map(y => y + ': ' + (NQ_OVR[y].on ? Math.round(NQ_OVR[y].pct * 100) + '%' : 'none')).join(', ')] : null,
       ['Living-expense withdrawals', $('pwdon').checked ? m0(numVal('pwd', 0, 1e12)) + ' a year ' + ($('pwdmode').value === 'net' ? 'after tax' : 'before tax') + ' (today’s dollars), lowest tax cost first; RMDs count toward it once they start' : 'Off'],
       ['Roth conversions', ({off: 'Off', fill: 'Fill to the top of the ' + [0, 12, 22, 24, 32][+val('prcfill')] + '% bracket', amount: m0(numVal('prcamt', 0, 1e12)) + ' a year (today’s dollars)'})[val('prcmode')] + (val('prcmode') === 'off' ? '' : ', ' + (val('prcfrom') || $('prcfrom').placeholder) + '–' + (val('prcto') || $('prcto').placeholder) + (val('prctax') === 'outside' ? ', tax paid from outside savings' : ', tax paid from the conversion') + ($('prcirmaa').checked ? ', kept under the first Medicare surcharge level' : ''))],
+      val('tfs') === 'mfj' && $('psacct').checked ? ['Spouse Roth conversions', ({with: 'With yours, after your accounts', off: 'Off', fill: 'Fill to the top of the ' + [0, 12, 22, 24, 32][+val('psrcfill')] + '% bracket', amount: m0(numVal('psrcamt', 0, 1e12)) + ' a year (today’s dollars)'})[val('psrcmode')] + (val('psrcmode') === 'fill' || val('psrcmode') === 'amount' ? ', ' + (val('psrcfrom') || $('psrcfrom').placeholder) + '–' + (val('psrcto') || $('psrcto').placeholder) + (val('psrctax') === 'outside' ? ', tax paid from outside savings' : '') : '')] : null,
       ['Market outlook', ({exp: 'Returns as entered', low: 'Low: returns 2 points lower', high: 'High: returns 2 points higher'})[val('pout')]],
       val('tfs') === 'mfj' ? ['Spouse', 'Born ' + (val('psdob') || 'same year as you') + '; Social Security ' + m0(numVal('pssp', 0, 1e12)) + ' a month at full retirement age, starting at ' + esc(val('psage')) + ($('psira').checked ? '; spouse IRA funded' : '') + (val('psurv') ? '; survivor files Single after ' + esc(val('psurv')) : '')] : null,
       ['State income tax', (STATES[val('tstate')] || STATES.NONE).n + (numVal('tlocal', 0, 15) ? '; local ' + numVal('tlocal', 0, 15) + '%' : '')],
@@ -4469,7 +4929,7 @@ function buildReport(d) {
     <p class="note rpt-note"><b>Limits.</b> Encryption protects what is stored, not what is on screen. Anyone using your device while the page is unlocked can see your numbers, and clearing your browser’s site data deletes saved inputs. Use a device and browser profile only you can sign into, and click “Lock” when you step away.</p></section>`;
   h += `<section><h2>Load these inputs back into the calculator</h2><p class="note">Drag this file (the saved PDF or the downloaded .html) onto the calculator page, or use “Load from a summary file” at the top of the calculator. Every input in this summary is restored. When printing, choose “Save as PDF”; some PDF printers, such as Microsoft Print to PDF, strip out the restore data.</p>
     ${RESTORE_LINK ? `<p class="m-6-0"><a href="${CALC_URL}#${RESTORE_LINK}">Calculator restore data (encrypted)</a> <span class="note">(this link also opens the calculator; loading it asks for your passphrase)</span></p>` : '<p class="note m-6-0"><b>No restore data in this summary:</b> it was made without a passphrase, so your inputs were not included and it can’t be loaded back into the calculator.</p>'}</section>`;
-  h += `<div class="foot">Prepared with the Pilot Pay-Taxes-Spending-Balances-Net Worth Calculator on ${esc(longNow(d))}. Pay rates from the 2024 SWAPA pay tables; IRS limits, brackets and IRA ranges are actual for 2024–2027 and projected after. These are estimates for planning, not tax, legal or investment advice.</div>`;
+  h += `<div class="foot">Prepared with the Pilot Pay-Taxes-Spending-Balances-Net Worth Calculator, version ${APP_VERSION}, on ${esc(longNow(d))}. Pay rates from the 2024 SWAPA pay tables; IRS limits, brackets and IRA ranges are actual for 2024–2027 and projected after. These are estimates for planning, not tax, legal or investment advice.</div>`;
   return h;
 }
 let REPORT_DATE = null, ORIG_TITLE = null;
@@ -4547,7 +5007,7 @@ $('copyDone').addEventListener('click', () => { $('copyPanel').hidden = true; })
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rptwrap').hidden) closeReport(); });
 
 /* ---------- dollar inputs: shown as $1,234 (whole dollars) ---------- */
-function moneyIds() { return ['oinc', 'phsa', 'sdes', 'toth', 'tpre', 'tst', 'tlt', 'pt401', 'pr401', 'pluv', 'pluvbas', 'pcb', 'pnqbal', 'ptira', 'pbasis', 'prira', 'pira', 'pother', 'pssn', 'pwd', 'prcamt', 'pssp', 'ptxb', 'ptxbb', 'pst401', 'psr401', 'pstira', 'psrira', 'psw', 'ps401', 'psiraamt', 'mcspend', 'nwhome', 'mbal', 'mpay', 'mextra', 'nwcash', 'nwveh', 'nwoth', 'nwdebt', 'vhhome', 'vmbal', 'vmpay', 'vmextra', 'infamt']; }
+function moneyIds() { return BUD_IDS.concat(['psrcamt', 'oinc', 'phsa', 'sdes', 'toth', 'tpre', 'tst', 'tlt', 'pt401', 'pr401', 'pluv', 'pluvbas', 'pcb', 'pnqbal', 'ptira', 'pbasis', 'prira', 'pira', 'pother', 'pssn', 'pwd', 'prcamt', 'pssp', 'ptxb', 'ptxbb', 'pst401', 'psr401', 'pstira', 'psrira', 'psw', 'ps401', 'psiraamt', 'mcspend', 'nwhome', 'mbal', 'mpay', 'mextra', 'nwcash', 'nwveh', 'nwoth', 'nwdebt', 'vhhome', 'vmbal', 'vmpay', 'vmextra', 'infamt']); }
 $('pssnReset').addEventListener('click', () => { $('pssn').value = fmtMoneyStr(SS_DEFAULT); render(); });
 function fmtMoneyStr(s) {
   const d = String(s).split('.')[0].replace(/\D/g, '').replace(/^0+(?=\d)/, '');
@@ -4630,7 +5090,8 @@ function cleanRestore(d) {
   const ids = new Set(saveIds()), v = {}, c = {}, obj = x => x && typeof x === 'object' && !Array.isArray(x) ? JSON.parse(JSON.stringify(x)) : {};
   Object.entries(d.v).forEach(([k, x]) => { if (ids.has(k) && (typeof x === 'string' || typeof x === 'number')) v[k] = String(x).slice(0, 200); });
   Object.entries(obj(d.c)).forEach(([k, x]) => { if (SAVE_CHECKS.includes(k)) c[k] = !!x; });
-  return {v, c, retEdited: !!d.retEdited, applyMax: !!d.applyMax, nqOvr: obj(d.nqOvr), yearOvr: obj(d.yearOvr), savedAt: typeof d.savedAt === 'string' ? d.savedAt : null};
+  return {v, c, retEdited: !!d.retEdited, applyMax: !!d.applyMax, nqOvr: obj(d.nqOvr), yearOvr: obj(d.yearOvr), savedAt: typeof d.savedAt === 'string' ? d.savedAt : null,
+    appVersion: typeof d.appVersion === 'string' && /^\d+(\.\d+)*$/.test(d.appVersion) ? d.appVersion : null};
 }
 let IMPORT_UNDO = null;
 async function importSummary(file) {
@@ -4660,7 +5121,8 @@ async function importSummary(file) {
   const s2 = cleanRestore(d);
   applyInputs(s2); renderNow();
   const when = s2.savedAt ? new Date(s2.savedAt) : null;
-  say(`<span>Loaded ${Object.keys(s2.v).length} inputs from “${esc(file.name)}”${when && !isNaN(when) ? `, created ${esc(longNow(when))}` : ''}. Use “Save inputs” to keep them in this browser.</span><button type="button" id="importUndo">Undo</button><button type="button" id="importClose" aria-label="Dismiss">Dismiss</button>`);
+  const verNote = !s2.appVersion ? ` It was made before version tracking (before version 4.4); inputs added since then keep the values already on this page.` : s2.appVersion !== APP_VERSION ? ` It was made with version ${esc(s2.appVersion)}; this calculator is version ${APP_VERSION}${verCmp(s2.appVersion, APP_VERSION) < 0 ? ', so inputs added since then keep the values already on this page' : ''}.` : '';
+  say(`<span>Loaded ${Object.keys(s2.v).length} inputs from “${esc(file.name)}”${when && !isNaN(when) ? `, created ${esc(longNow(when))}` : ''}.${verNote} Use “Save inputs” to keep them in this browser.</span><button type="button" id="importUndo">Undo</button><button type="button" id="importClose" aria-label="Dismiss">Dismiss</button>`);
   $('importUndo').addEventListener('click', () => { if (IMPORT_UNDO) { applyInputs(IMPORT_UNDO); renderNow(); IMPORT_UNDO = null; say('Your previous inputs are back.'); setTimeout(() => { note.hidden = true; }, 4000); } });
   $('importClose').addEventListener('click', () => { note.hidden = true; });
   toast('Inputs loaded from the summary');
@@ -4680,13 +5142,13 @@ window.addEventListener('drop', e => {
   const f = e.dataTransfer.files && e.dataTransfer.files[0]; importSummary(f);
 });
 const SAVE_KEY = 'swa-comp-calc-inputs-v1';
-const SAVE_CHECKS = ['sinv', 'vhon', 'tpd', 'troth', 'pirmax', 'pnqon', 'pwdon', 'psacct', 'prcirmaa', 'psira', 'psirmax'];
+const SAVE_CHECKS = BUD_RET_IDS.concat(['psrcirmaa', 'sinv', 'vhon', 'tpd', 'troth', 'pirmax', 'pnqon', 'pwdon', 'psacct', 'prcirmaa', 'psira', 'psirmax']);
 const saveIds = () => ['year'].concat(IDS, TAX_IDS, ['tyear'], PROJ_IDS);
 function collectInputs() {
   const v = {}, c = {};
   saveIds().forEach(id => { v[id] = $(id).value; });
   SAVE_CHECKS.forEach(id => { c[id] = $(id).checked; });
-  return {v, c, retEdited, applyMax, nqOvr: NQ_OVR, yearOvr: YEAR_OVR, savedAt: new Date().toISOString()};
+  return {v, c, retEdited, applyMax, nqOvr: NQ_OVR, yearOvr: YEAR_OVR, savedAt: new Date().toISOString(), appVersion: APP_VERSION};
 }
 function applyInputs(s) {
   Object.entries(s.v || {}).forEach(([id, x]) => {
