@@ -281,7 +281,7 @@ tr.grp td{background:var(--bg);font-weight:700;font-size:.78rem;letter-spacing:.
 .ingrp legend{display:flex;align-items:center;gap:8px}
 .ingrp .explain{font-size:.78rem}
 .taxin .chk{margin:2px 0 10px}
-.taxin .chk small{display:block;color:var(--muted);font-size:.72rem}
+.taxin .chk small,#form .chk small{display:block;color:var(--muted);font-size:.72rem}
 .f input:disabled{opacity:.5;cursor:not-allowed}
 .taxin .f:has(select){grid-template-columns:minmax(0,1fr)}
 .taxin .f:has(select) .inp{max-width:100%}
@@ -388,8 +388,11 @@ body.navmin .snfab{display:inline-flex}
 .segbtn button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 #yrrows{max-height:320px;overflow:auto;margin-top:8px}
 .yrow{display:grid;grid-template-columns:34px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:4px;align-items:center;padding:3px 4px;border-bottom:1px solid var(--line);font-size:.82rem;font-variant-numeric:tabular-nums;border-radius:6px}
+#tfpyrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:2px 12px;margin:-2px 0 12px}
+.yrow.tyr{grid-template-columns:40px minmax(0,1fr);border-bottom:0;padding:2px 0}
 .yrow.h{font-weight:600;color:var(--muted);font-size:.72rem;border-bottom:0}
 .yrow.custom{background:var(--accent-soft)}
+.yrow.yr3{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}
 .yrow input{width:100%;padding:5px 4px;-moz-appearance:textfield;appearance:textfield;text-align:right;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);font:inherit;font-size:.84rem;font-variant-numeric:tabular-nums}
 .yrow .nqp input{padding-right:16px}
 .yrow input::-webkit-inner-spin-button,.yrow input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -523,6 +526,8 @@ tr.cur td{background:var(--now);font-weight:600}
         <fieldset class="box">
           <legend>Pay and per diem</legend>
           <div class="f"><label for="tfp">Average TFP / month<small>default for every year</small></label><div class="inp"><input id="tfp" type="number" min="0" max="300" step="0.5" inputmode="decimal"></div><div class="err" id="tfp_e" hidden></div></div>
+          <label class="chk m-0-10"><input type="checkbox" id="tfpby"><span>Set average TFP / month by year<small>enter a different average for each year from now to retirement; blank years use the default above</small></span></label>
+          <div id="tfpyrs" hidden></div>
           <div class="f"><label for="etops">ETOPS TFP / month<small>part of the average TFP; 5% override (CBA §2.J.8)</small></label><div class="inp"><input id="etops" type="number" min="0" max="300" step="0.5" inputmode="decimal"></div><div class="err" id="etops_e" hidden></div></div>
           <div class="f"><label for="intl">International TFP / month<small>non-domestic, not ETOPS; part of the average TFP; 3% override (CBA §2.J.10)</small></label><div class="inp"><input id="intl" type="number" min="0" max="300" step="0.5" inputmode="decimal"></div><div class="err" id="intl_e" hidden></div></div>
           <div class="f"><label for="pd">Hours of Domestic Per Diem/Month<small>$2.90/hr in 2024, +2.5% each Jan 1 from 2025</small></label><div class="inp"><input id="pd" type="number" min="0" max="744" step="1" inputmode="decimal"></div><div class="err" id="pd_e" hidden></div></div>
@@ -540,8 +545,8 @@ tr.cur td{background:var(--now);font-weight:600}
           <div class="f"><label for="lti">Long term incentive (LTI)<small>% of salary</small></label><div class="inp pct"><input id="lti" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div><div class="err" id="lti_e" hidden></div></div>
           </fieldset>
         <div class="yrbox">
-          <details class="adv" style="margin:4px 0 0"><summary>TFP, STI, LTI and vacation cash-in by year</summary>
-            <p class="explain m-8-0 sm">Every year uses the defaults above. Change a value to set that year on its own; changed years are highlighted. Changing a default resets every year to the defaults.</p>
+          <details class="adv" style="margin:4px 0 0"><summary>STI, LTI and vacation cash-in by year</summary>
+            <p class="explain m-8-0 sm">Every year uses the defaults above. Change a value to set that year on its own; changed years are highlighted. Changing a default resets that item’s years to the new default. Average TFP by year is set with “Set average TFP / month by year” above.</p>
             <div id="yrrows"></div>
             <div class="btnrow mt8"><button type="button" id="yrReset">Use the defaults for every year</button></div>
           </details>
@@ -577,6 +582,7 @@ tr.cur td{background:var(--now);font-weight:600}
           </fieldset>
           <fieldset class="box">
             <legend>Other income and deductions</legend>
+            <div class="f"><label for="timp">Imputed income ($/yr)<small>not paid to you, but taxed as wages while you work: e.g., group-term life over $50,000 or non-dependent travel passes; from your pay stub</small></label><div class="inp"><input id="timp" type="text" inputmode="numeric"></div></div>
             <div class="f"><label for="toth">Other taxable income ($)<small>interest, etc. (enter spouse wages in <a class="secref" data-sec="spsec" href="#spsec"></a>)</small></label><div class="inp"><input id="toth" type="number" min="0" step="100" inputmode="decimal"></div></div>
             <div class="f"><label for="tpre">Other pre-tax deductions ($)<small>health premiums, etc. (HSA has its own setting below)</small></label><div class="inp"><input id="tpre" type="number" min="0" step="100" inputmode="decimal"></div></div>
             <div class="f"><label for="thsa">HSA contributions<small>the yearly maximum, through payroll, while working and before 65</small></label><div class="inp"><select id="thsa"><option value="off">Off</option><option value="self">Individual (self-only)</option><option value="family">Family</option></select></div></div>
@@ -1140,6 +1146,10 @@ tr.cur td{background:var(--now);font-weight:600}
    To release a change: add an entry at the top of CHANGELOG with the next version number and today's date.
    APP_VERSION, the header line, the "what's new" notice and the history section all follow from it. */
 const CHANGELOG = [
+  {v: '4.8', date: '2026-12-11', title: 'Imputed income and TFP by year', items: [
+    'New “Imputed income” input under Taxes: income you don’t receive in cash but pay tax on, such as group-term life over $50,000. It is taxed as wages (income tax, Social Security and Medicare) in your working years and is not counted as money to spend.',
+    'New “Set average TFP / month by year” switch under Pay: turn it on to enter a different average TFP for each year from now to retirement. Turned off, every year uses the default.',
+    'Changing a default TFP, STI or LTI now resets only that item’s by-year values.']},
   {v: '4.7', date: '2026-12-10', title: 'Spouse section and spouse Roth conversions', items: [
     'Spouse inputs moved out of the Inputs card into their own numbered section, Spouse (section 2), in five steps.',
     'New Roth conversion option for your spouse: together with yours (as before), off, fill up to a tax bracket, or a set amount each year, with its own years, tax source and Medicare limit.',
@@ -1738,7 +1748,7 @@ function readInputs() {
   };
   const inp = {
     dob: dateField('dob', true), doh: dateField('doh', true), upgrade: dateField('upg', false), retire: dateField('ret', true),
-    tfp: numField('tfp', 0, 300, false), byYear: YEAR_OVR,
+    tfp: numField('tfp', 0, 300, false), byYear: $('tfpby').checked ? YEAR_OVR : yrWithoutTfp(),
     etopsTFP: numField('etops', 0, 300, false), intlTFP: numField('intl', 0, 300, false),
     pdHours: numField('pd', 0, 744, false), pdIntlHours: numField('pdi', 0, 744, false), mealFlights: numField('meal', 0, 200, false),
     vacWeeks: numField('vac', 0, 5, false), vacPaper: $('vacpaper').value, vacMonth: +$('vacmonth').value, vacWeekTFP: numField('vactfp', 26.25, 80, false), sickBank: numField('sick', 0, 1600, false), lol: dateField('lol', false),
@@ -1774,24 +1784,28 @@ function yearResult(inp, y, as, finalYear) {
 }
 
 /* ---------- TFP, STI and LTI by year ---------- */
+// With "Set average TFP / month by year" off, years keep any TFP entered but use the default.
+function yrWithoutTfp() { const o = {}; Object.entries(YEAR_OVR).forEach(([y, v]) => { const c = Object.assign({}, v); delete c.tfp; if (Object.keys(c).length) o[y] = c; }); return o; }
 function syncYearRows(firstYear, finalYear) {
   const box = $('yrrows'), key = firstYear + '-' + finalYear;
   if (key !== YR_KEY) {
     YR_KEY = key;
-    let h = '<div class="yrow h"><span>Year</span><span>TFP</span><span>STI %</span><span>LTI %</span><span>Vac wks</span></div>';
-    for (let y = firstYear; y <= finalYear; y++) h += `<div class="yrow" data-y="${y}"><b>${y}</b><input data-k="tfp" type="number" min="0" max="300" step="0.5" inputmode="decimal" aria-label="Average TFP per month in ${y}"><span class="nqp"><input data-k="sti" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="STI percent in ${y}"></span><span class="nqp"><input data-k="lti" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="LTI percent in ${y}"></span><input data-k="vac" type="number" min="0" max="5" step="1" inputmode="numeric" aria-label="Vacation weeks cashed in in ${y}"></div>`;
+    let h = '<div class="yrow h yr3"><span>Year</span><span>STI %</span><span>LTI %</span><span>Vac wks</span></div>', t = '';
+    for (let y = Math.max(firstYear, new Date().getFullYear()); y <= finalYear; y++) t += `<div class="yrow tyr" data-y="${y}"><b>${y}</b><input data-k="tfp" type="number" min="0" max="300" step="0.5" inputmode="decimal" aria-label="Average TFP per month in ${y}"></div>`;
+    $('tfpyrs').innerHTML = t;
+    for (let y = firstYear; y <= finalYear; y++) h += `<div class="yrow yr3" data-y="${y}"><b>${y}</b><span class="nqp"><input data-k="sti" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="STI percent in ${y}"></span><span class="nqp"><input data-k="lti" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="LTI percent in ${y}"></span><input data-k="vac" type="number" min="0" max="5" step="1" inputmode="numeric" aria-label="Vacation weeks cashed in in ${y}"></div>`;
     box.innerHTML = h;
   }
   const d = {tfp: parseFloat($('tfp').value), sti: parseFloat($('sti').value), lti: parseFloat($('lti').value), vac: parseFloat($('vac').value)};
-  Array.from(box.querySelectorAll('.yrow[data-y]')).forEach(rw => {
+  Array.from(box.querySelectorAll('.yrow[data-y]')).concat(Array.from($('tfpyrs').querySelectorAll('.yrow[data-y]'))).forEach(rw => {
     const y = +rw.dataset.y, o = YEAR_OVR[y] || {};
     ['tfp', 'sti', 'lti', 'vac'].forEach(k => {
-      const el = rw.querySelector(`[data-k="${k}"]`);
+      const el = rw.querySelector(`[data-k="${k}"]`); if (!el) return;
       const v = o[k] != null ? (k === 'tfp' || k === 'vac' ? o[k] : o[k] * 100) : null;
       if (document.activeElement !== el) el.value = v != null ? +v.toFixed(2) : (isNaN(d[k]) ? '' : d[k]);
       el.classList.toggle('ovr', v != null);
     });
-    rw.classList.toggle('custom', !!YEAR_OVR[y]);
+    rw.classList.toggle('custom', rw.classList.contains('tyr') ? !!(YEAR_OVR[y] && YEAR_OVR[y].tfp != null) : !!(YEAR_OVR[y] && ['sti', 'lti', 'vac'].some(k => YEAR_OVR[y][k] != null)));
   });
 }
 function yrEdit(e) {
@@ -2816,7 +2830,7 @@ function renderProj(rows, inp, finalYear, as, opt = {}) {
 }
 
 /* ---------- federal income tax estimate for the selected year ---------- */
-const TAX_DEFAULTS = {thsa:'off', thsastop:'', tfs:'mfj', tkids:'0', tdep:'0', toth:'0', tpre:'0', t401:'trad', tst:'0', tlt:'0', tstate:'NONE', tlocal:'0'};
+const TAX_DEFAULTS = {thsa:'off', thsastop:'', tfs:'mfj', tkids:'0', tdep:'0', toth:'0', timp:'0', tpre:'0', t401:'trad', tst:'0', tlt:'0', tstate:'NONE', tlocal:'0'};
 function numVal(id, lo, hi) { const n = parseFloat(String($(id).value).replace(/[$,\s]/g, '')); return isNaN(n) ? 0 : Math.min(hi, Math.max(lo, n)); }
 const retiredR = (inp, y) => ({year:y, salary:0, otherPay:0, otherTaxable:0, vacPay:0, postAmend:0, lolBenefit:0, sti:0, lti:0, excess:0, perDiem:0, self:0, selfRegular:0, selfCatchup:0, ageEnd: completedYears(inp.dob, Date.UTC(y, 11, 31))});
 function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
@@ -2847,12 +2861,13 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
   const rcInc = pr ? (pr.rcTaxable || 0) : 0, spW = pr ? (pr.spWages || 0) : 0, spTK = pr ? (pr.spTradK || 0) : 0;
   const kids = Math.floor(numVal('tkids', 0, 20)), deps = Math.floor(numVal('tdep', 0, 20));
   const otherInc = numVal('toth', 0, 1e9), otherPre = numVal('tpre', 0, 1e9), g = numVal('pinf', 0, 20);
+  const imputed = year <= finalYear ? numVal('timp', 0, 1e9) : 0;   // not cash, taxed as wages while you work
   const pdTaxable = $('tpd').checked, rothCU = $('troth').checked && year >= 2026;
   const rothReg = $('t401').value === 'roth';
   const stcg = numVal('tst', 0, 1e9), ltcg = numVal('tlt', 0, 1e9) + wdGainInc;
   const T = taxTable(year, g), tops = T.br[fs];
 
-  const wages = r.salary + (r.otherTaxable || 0) + r.sti + ltiVest + r.excess - nqDefer + (pdTaxable ? r.perDiem : 0) + nqDist + rmdInc + retInc + convInc + wdOrdInc + rcInc + spW - spTK + oIncT;
+  const wages = r.salary + (r.otherTaxable || 0) + r.sti + ltiVest + r.excess - nqDefer + (pdTaxable ? r.perDiem : 0) + nqDist + rmdInc + retInc + convInc + wdOrdInc + rcInc + spW - spTK + oIncT + imputed;
   const gross = wages + otherInc + stcg + ltcg;
   const rothPart = (rothReg ? r.selfRegular : 0) + (rothCU ? r.selfCatchup : 0);
   const pre401k = r.self - rothPart;
@@ -2938,6 +2953,7 @@ function renderTax(r0, year0, inp, as, finalYear, proj, firstYear, forceYear) {
     ${pdTaxable ? row('Per diem', money(r.perDiem), 'Domestic, international and meal per diem.', 'sub') : ''}
     ${oIncT ? row('Other income', money(oIncT), 'From the Other income inputs, for the months it is paid this year, grown with inflation.', 'sub') : ''}
     ${oIncNT > 0.5 ? row('Other income (non-taxable)', money(oIncNT) + ' not taxed', 'From the Other income inputs; left out of taxable income.', 'sub') : ''}
+    ${imputed ? row('Imputed income', money(imputed), 'Not received in cash, but taxed as wages.', 'sub') : ''}
     ${otherInc ? row('Other taxable income', money(otherInc), '', 'sub') : ''}
     ${stcg ? row('Short-term capital gains', money(stcg), 'Taxed at ordinary rates.', 'sub') : ''}
     ${ltcg ? row('Long-term capital gains', money(ltcg), 'Taxed at the capital gains rates.', 'sub') : ''}
@@ -3037,8 +3053,8 @@ $('ret').addEventListener('blur', () => {
 $('retReset').addEventListener('click', () => { retEdited = false; syncRetDefault(); render(); });
 IDS.filter(id => !DATE_IDS.includes(id)).forEach(id => { $(id).addEventListener('input', render); if ($(id).tagName === 'SELECT') $(id).addEventListener('change', render); });
 yearSel.addEventListener('change', render);
-const TAX_IDS = ['thsa','thsastop','tfs','tkids','tdep','toth','tpre','t401','tst','tlt','tstate','tlocal'];
-const setTax = () => { TAX_IDS.forEach(id => $(id).value = TAX_DEFAULTS[id]); $('tpd').checked = false; $('troth').checked = true; $('tyear').value = ''; formatMoneyInputs(); };
+const TAX_IDS = ['thsa','thsastop','tfs','tkids','tdep','toth','timp','tpre','t401','tst','tlt','tstate','tlocal'];
+const setTax = () => { TAX_IDS.forEach(id => $(id).value = TAX_DEFAULTS[id]); $('tpd').checked = false; $('troth').checked = true; $('tyear').value = ''; $('tfpby').checked = false; $('tfpyrs').hidden = true; formatMoneyInputs(); };
 TAX_IDS.concat(['tpd','troth']).forEach(id => $(id).addEventListener(['tfs','t401','tpd','troth'].includes(id) ? 'change' : 'input', render));
 const setProj = () => { PROJ_IDS.forEach(id => { $(id).value = PROJ_DEFAULTS[id]; }); $('sinv').checked = true; $('pirmax').checked = true; $('pnqon').checked = false; $('pwdon').checked = false; $('prcirmaa').checked = false; $('psira').checked = false; $('psirmax').checked = true; $('psacct').checked = false; $('vhon').checked = false; $('psrcirmaa').checked = false; BUD_RET_DEF.forEach(([id, on]) => { $(id).checked = on; }); NQ_OVR = {}; formatMoneyInputs(); };
 $('tstate').innerHTML = Object.keys(STATES).map(k => `<option value="${k}">${STATES[k].n}</option>`).join('');
@@ -3175,8 +3191,10 @@ $('pnqon').addEventListener('change', nqDefaultChanged);
 $('pnqpct').addEventListener('input', nqDefaultChanged);
 // TFP / STI / LTI by year: edits per year; changing a default resets every year to the defaults.
 $('yrrows').addEventListener('input', yrEdit);
-const yrDefaultChanged = () => { if (Object.keys(YEAR_OVR).length) { YEAR_OVR = {}; render(); toast('TFP, STI and LTI by year reset to the new defaults'); } };
-['tfp', 'sti', 'lti'].forEach(id => $(id).addEventListener('input', yrDefaultChanged));
+$('tfpyrs').addEventListener('input', yrEdit);
+$('tfpby').addEventListener('change', () => { $('tfpyrs').hidden = !$('tfpby').checked; render(); });
+const yrDefaultChanged = k => { let n = 0; Object.keys(YEAR_OVR).forEach(y => { if (YEAR_OVR[y][k] != null) { delete YEAR_OVR[y][k]; n++; if (!Object.keys(YEAR_OVR[y]).length) delete YEAR_OVR[y]; } }); if (n) { render(); toast(({tfp: 'TFP', sti: 'STI', lti: 'LTI'})[k] + ' by year reset to the new default'); } };
+['tfp', 'sti', 'lti'].forEach(id => $(id).addEventListener('input', () => yrDefaultChanged(id)));
 $('yrReset').addEventListener('click', () => { YEAR_OVR = {}; render(); });
 $('pnqon').addEventListener('change', render);
 $('pwdon').addEventListener('change', render);
@@ -4134,7 +4152,7 @@ function spendingYears(L) {
     const oInc = otherInc + otherIncFor(inp, y);
     const inc = {pay: x.salary, other: x.otherPay, sti: x.sti, excess: x.excess, pd: x.perDiem, spouse: spW, otherInc: oInc};
     const cash = x.salary + x.otherPay + x.sti + x.excess + x.perDiem + spW + oInc;
-    const ficaW = Math.max(0, x.salary + (x.vacPay || 0) + (x.postAmend || 0) + x.sti + x.excess - hsaC);
+    const ficaW = Math.max(0, x.salary + (x.vacPay || 0) + (x.postAmend || 0) + x.sti + x.excess - hsaC + numVal('timp', 0, 1e9));   // imputed income is taxed but not cash
     const fica = ficaOf(y, ficaW, spW, fs, irsg);
     const fed = t.tax || 0, state = t.state || 0, prem = x.disPrem || 0;
     const contrib = {k401t: kTrad, k401r: kRoth, nq, hsa: hsaC, irat: iraT, irar: iraR, spk: spK, spira: spIra};
@@ -4829,10 +4847,10 @@ function buildReport(d) {
     <div><h3>Pilot and pay</h3>${kv([['Date of birth', esc(val('dob'))], ['Date of hire', esc(val('doh'))], ['Captain upgrade', esc(val('upg') || 'not set')], ['Retirement date', esc(val('ret'))],
       ['Average TFP per month', esc(val('tfp')) + (+val('etops') || +val('intl') ? ` (${esc(val('etops'))} ETOPS, ${esc(val('intl'))} international)` : '')], ['Domestic per diem hours per month', esc(val('pd'))], ['International per diem hours per month', esc(val('pdi'))], ['Meal per diem flights per month', esc(val('meal'))], ['Vacation weeks cashed in per year', esc(val('vac')) + ', paid in ' + MONTHS[+val('vacmonth')]], ['Vacation during loss of license', val('vacpaper') === 'paper' ? 'Paper bid, ' + esc(val('vactfp')) + ' TFP a week' : 'Not paid'],
       ['Sick bank today', esc(val('sick')) + ' TFP'], ['Retiree medical premium', m0(numVal('medprem', 0, 1e9)) + ' a month'], ['SWAPA disability plans', [val('dstd') === 'yes' ? 'STD' : '', val('dltd') === 'a' ? 'LTD A' : val('dltd') === 'b' ? 'LTD B' : ''].filter(Boolean).join(' + ') || 'None'], ['Loss of license', val('lol') ? esc(val('lol')) + '; sick bank ' + ({topup: 'covers the wait, then tops up to 100%', spread: 'covers the wait, then spread to run out at retirement', spreadKeep: 'covers the wait, then spread to run out at retirement, keeping a retiree medical reserve', wait: 'covers the wait only', none: 'not used'})[val('lolsick')] + '; ' + (val('loltax') === 'nontax' ? 'non-taxable' : 'taxable') : 'None'], ['STI', esc(val('sti')) + '% of prior-year salary'], ['LTI', esc(val('lti')) + '% of salary, LUV shares vesting in 3 years'],
-      Object.keys(YEAR_OVR).length ? ['Changed by year', Object.keys(YEAR_OVR).sort().map(y => { const o = YEAR_OVR[y]; return y + ': ' + [o.tfp != null ? 'TFP ' + o.tfp : '', o.sti != null ? 'STI ' + +(o.sti * 100).toFixed(2) + '%' : '', o.lti != null ? 'LTI ' + +(o.lti * 100).toFixed(2) + '%' : '', o.vac != null ? 'vacation cash-in ' + o.vac + ' wk' : ''].filter(Boolean).join(', '); }).join('; ')] : null])}</div>
+      Object.keys(YEAR_OVR).length ? ['Changed by year', Object.keys(YEAR_OVR).sort().map(y => { const o = YEAR_OVR[y]; return y + ': ' + [o.tfp != null && $('tfpby').checked ? 'TFP ' + o.tfp : '', o.sti != null ? 'STI ' + +(o.sti * 100).toFixed(2) + '%' : '', o.lti != null ? 'LTI ' + +(o.lti * 100).toFixed(2) + '%' : '', o.vac != null ? 'vacation cash-in ' + o.vac + ' wk' : ''].filter(Boolean).join(', '); }).join('; ')] : null])}</div>
     <div><h3>Retirement plans</h3>${kv([['Self 401k', esc(val('self')) + '% of pay + STI'], ['Self 401k type', val('t401') === 'roth' ? 'Roth' : 'Traditional'], ['Catch-up as Roth', yes($('troth').checked)], ['Company 401k NEC', esc(val('nec')) + '% from 2026 (17% before)'],
       ['Profit sharing', esc(val('ps')) + '%'], ['Cash balance plan (MBCBP)', esc(val('mb')) + '% from 2026 (1% in 2024–2025)'], ['IRS limit growth after 2027', esc(val('irsg')) + '%'], ['After 2028', val('amend') === 'none' ? 'No new contract: 2028 rates, 2.5% payment each January 1 from 2030' : 'New contract: pay rates grow ' + esc(val('payg')) + '% a year']])}</div>
-    <div><h3>Tax settings</h3>${kv([['Filing status', fsTxt], ['Children under 17', esc(val('tkids'))], ['Other dependents', esc(val('tdep'))], ['Other taxable income', m0(numVal('toth', 0, 1e12))], ['Other pre-tax deductions', m0(numVal('tpre', 0, 1e12))],
+    <div><h3>Tax settings</h3>${kv([['Filing status', fsTxt], ['Children under 17', esc(val('tkids'))], ['Other dependents', esc(val('tdep'))], ['Imputed income', m0(numVal('timp', 0, 1e12))], ['Other taxable income', m0(numVal('toth', 0, 1e12))], ['Other pre-tax deductions', m0(numVal('tpre', 0, 1e12))],
       ['Short-term / long-term gains', m0(numVal('tst', 0, 1e12)) + ' / ' + m0(numVal('tlt', 0, 1e12))], ['Per diem taxable', yes($('tpd').checked)], ['Bracket growth after 2027', esc(val('pinf')) + '% (expected inflation)']])}</div>
     <div><h3>Retirement accounts</h3>${kv([['Expected return (401k, IRA, non-qualified)', esc(val('papr')) + '%'], ['Expected LUV return', esc(val('plr')) + '%'], ['Cash balance plan return', esc(val('pcbr')) + '%'], ['HSA return', esc(val('phsag')) + '%'], ['HSA contributions', ({off: 'Off', self: 'Individual maximum', family: 'Family maximum'}[val('thsa')] || 'Off') + (val('thsa') !== 'off' && val('thsastop') ? ' through ' + esc(val('thsastop')) : '')], ['Expected inflation', esc(val('pinf')) + '%'],
       ['IRA contribution', ($('pirmax').checked ? 'Maximum each year' : m0(numVal('pira', 0, 1e12)) + ' a year') + ' to ' + iraTxt],
@@ -5007,7 +5025,7 @@ $('copyDone').addEventListener('click', () => { $('copyPanel').hidden = true; })
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rptwrap').hidden) closeReport(); });
 
 /* ---------- dollar inputs: shown as $1,234 (whole dollars) ---------- */
-function moneyIds() { return BUD_IDS.concat(['psrcamt', 'oinc', 'phsa', 'sdes', 'toth', 'tpre', 'tst', 'tlt', 'pt401', 'pr401', 'pluv', 'pluvbas', 'pcb', 'pnqbal', 'ptira', 'pbasis', 'prira', 'pira', 'pother', 'pssn', 'pwd', 'prcamt', 'pssp', 'ptxb', 'ptxbb', 'pst401', 'psr401', 'pstira', 'psrira', 'psw', 'ps401', 'psiraamt', 'mcspend', 'nwhome', 'mbal', 'mpay', 'mextra', 'nwcash', 'nwveh', 'nwoth', 'nwdebt', 'vhhome', 'vmbal', 'vmpay', 'vmextra', 'infamt']); }
+function moneyIds() { return BUD_IDS.concat(['timp', 'psrcamt', 'oinc', 'phsa', 'sdes', 'toth', 'tpre', 'tst', 'tlt', 'pt401', 'pr401', 'pluv', 'pluvbas', 'pcb', 'pnqbal', 'ptira', 'pbasis', 'prira', 'pira', 'pother', 'pssn', 'pwd', 'prcamt', 'pssp', 'ptxb', 'ptxbb', 'pst401', 'psr401', 'pstira', 'psrira', 'psw', 'ps401', 'psiraamt', 'mcspend', 'nwhome', 'mbal', 'mpay', 'mextra', 'nwcash', 'nwveh', 'nwoth', 'nwdebt', 'vhhome', 'vmbal', 'vmpay', 'vmextra', 'infamt']); }
 $('pssnReset').addEventListener('click', () => { $('pssn').value = fmtMoneyStr(SS_DEFAULT); render(); });
 function fmtMoneyStr(s) {
   const d = String(s).split('.')[0].replace(/\D/g, '').replace(/^0+(?=\d)/, '');
@@ -5142,7 +5160,7 @@ window.addEventListener('drop', e => {
   const f = e.dataTransfer.files && e.dataTransfer.files[0]; importSummary(f);
 });
 const SAVE_KEY = 'swa-comp-calc-inputs-v1';
-const SAVE_CHECKS = BUD_RET_IDS.concat(['psrcirmaa', 'sinv', 'vhon', 'tpd', 'troth', 'pirmax', 'pnqon', 'pwdon', 'psacct', 'prcirmaa', 'psira', 'psirmax']);
+const SAVE_CHECKS = BUD_RET_IDS.concat(['tfpby', 'psrcirmaa', 'sinv', 'vhon', 'tpd', 'troth', 'pirmax', 'pnqon', 'pwdon', 'psacct', 'prcirmaa', 'psira', 'psirmax']);
 const saveIds = () => ['year'].concat(IDS, TAX_IDS, ['tyear'], PROJ_IDS);
 function collectInputs() {
   const v = {}, c = {};
@@ -5161,6 +5179,9 @@ function applyInputs(s) {
   $('retReset').hidden = !retEdited;
   NQ_OVR = s.nqOvr && typeof s.nqOvr === 'object' ? s.nqOvr : {};
   YEAR_OVR = s.yearOvr && typeof s.yearOvr === 'object' ? s.yearOvr : {};
+  // Files saved before the TFP-by-year switch: turn it on when they hold TFP for single years.
+  if (!(s.c && 'tfpby' in s.c) && Object.values(YEAR_OVR).some(o => o && o.tfp != null)) $('tfpby').checked = true;
+  $('tfpyrs').hidden = !$('tfpby').checked;
   formatMoneyInputs();
 }
 /* ---------- protection for saved data: passphrase encryption (AES-256-GCM, key from PBKDF2-SHA-256) ---------- */
